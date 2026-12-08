@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://nutricion-clinica-d5770.web.app/sitemap.xml

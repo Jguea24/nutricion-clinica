@@ -49,7 +49,7 @@ jobs:
       - name: Preparar archivos públicos
         run: |
           mkdir -p _site
-          cp -r index.html articulo.html admin assets css js _site/ 2>/dev/null || true
+          cp -r index.html articulo.html robots.txt sitemap.xml admin assets css js _site/ 2>/dev/null || true
           test -f _site/index.html
           test -f _site/js/env.js
 
