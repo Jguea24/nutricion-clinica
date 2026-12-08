@@ -1,4 +1,16 @@
-# Publica el sitio en GitHub Pages generando js/env.js con las variables del repositorio.
+# Construir → Probar → Publicar en GitHub Pages
+#
+# Qué hace (se ve como diagrama en la pestaña "Actions" de GitHub):
+#   1. Construir   genera js/env.js con los secretos y arma la carpeta _site
+#   2. Pruebas     tres revisiones en paralelo sobre _site (JavaScript, HTML, SEO/seguridad)
+#   3. Publicar    sube _site a GitHub Pages; espera tu aprobación si el entorno
+#                  "github-pages" tiene "Required reviewers"
+#
+# Cuándo se ejecuta:
+#   - push a main         → construir + pruebas + publicar
+#   - pull request a main → construir + pruebas (nunca publica)
+#   - a mano              → pestaña Actions > "Construir, probar y publicar" > Run workflow
+#
 # Configuración (una sola vez):
 #   1. Settings > Pages > Build and deployment > Source: "GitHub Actions"
 #   2. Settings > Secrets and variables > Actions > pestaña "Secrets" o "Variables":
@@ -6,28 +18,28 @@
 #        FIREBASE_STORAGE_BUCKET, FIREBASE_MESSAGING_SENDER_ID, FIREBASE_APP_ID
 #        FIREBASE_STORAGE_ENABLED (opcional: true solo con el plan Blaze y Storage activado)
 #      (los valores de la app web en la consola de Firebase; son públicos por diseño)
-name: Publicar en GitHub Pages
+#   3. (Opcional, para aprobar antes de publicar) Settings > Environments > github-pages >
+#      Required reviewers: tu usuario
+name: Construir, probar y publicar
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
+    name: Construir
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +47,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Generar js/env.js desde las variables del repositorio
+      - name: Generar js/env.js desde los secretos del repositorio
         run: node scripts/build-env.mjs
         env:
           FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY || vars.FIREBASE_API_KEY }}
@@ -46,12 +58,68 @@ jobs:
           FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID || vars.FIREBASE_APP_ID }}
           FIREBASE_STORAGE_ENABLED: ${{ secrets.FIREBASE_STORAGE_ENABLED || vars.FIREBASE_STORAGE_ENABLED }}
 
-      - name: Preparar archivos públicos
+      - name: Preparar archivos públicos (_site)
         run: |
           mkdir -p _site
-          cp -r index.html articulo.html robots.txt sitemap.xml googleb1809ec325727371.html admin assets css js _site/ 2>/dev/null || true
+          cp -r index.html articulo.html robots.txt sitemap.xml google*.html admin assets css js _site/
           test -f _site/index.html
           test -f _site/js/env.js
+          echo "Archivos listos: $(find _site -type f | wc -l)"
+
+      - name: Guardar _site para las pruebas
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitio
+          path: _site
+          retention-days: 3
+
+  test:
+    name: ${{ matrix.nombre }}
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nombre: Revisar JavaScript
+            modo: js
+          - nombre: Revisar HTML y enlaces
+            modo: html
+          - nombre: Revisar SEO y seguridad
+            modo: seo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Descargar _site
+        uses: actions/download-artifact@v4
+        with:
+          name: sitio
+          path: _site
+
+      - name: ${{ matrix.nombre }}
+        run: node scripts/check-site.mjs ${{ matrix.modo }} _site
+
+  publish:
+    name: Publicar en GitHub Pages
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar _site
+        uses: actions/download-artifact@v4
+        with:
+          name: sitio
+          path: _site
 
       - uses: actions/configure-pages@v5
 

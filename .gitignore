@@ -10,3 +10,6 @@ js/env.js
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Firebase CLI (caché local de despliegue)
+.firebase/

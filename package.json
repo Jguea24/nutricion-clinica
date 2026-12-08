@@ -7,7 +7,8 @@
   "scripts": {
     "env": "node scripts/build-env.mjs",
     "dev": "node scripts/build-env.mjs && node scripts/dev-server.mjs",
-    "serve": "node scripts/dev-server.mjs"
+    "serve": "node scripts/dev-server.mjs",
+    "test": "node scripts/check-site.mjs js && node scripts/check-site.mjs html && node scripts/check-site.mjs seo"
   },
   "engines": {
     "node": ">=18"
