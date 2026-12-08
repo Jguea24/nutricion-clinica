@@ -37,7 +37,6 @@
     .hero-actions { align-items: stretch; flex-direction: column; }
     .hero-button { width: 100%; }
     .services-heading h2::before, .services-heading h2::after { display: none; }
-    .footer-legal { flex-direction: column; gap: 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -47,7 +46,6 @@
 @media (max-width: 900px) {
     .hero-container { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 30px; min-height: 470px; padding-top: 32px; padding-bottom: 32px; }
     .hero-title { font-size: clamp(40px, 5.7vw, 54px); }
-    .hero-photo-placeholder { min-height: 370px; }
     .hero-trust li { flex-direction: column; gap: 5px; padding: 0 5px; }
 }
 @media (max-width: 680px) {
@@ -60,7 +58,6 @@
     .hero-trust { width: 100%; max-width: 540px; margin-top: 24px; }
     .hero-trust li { flex-direction: row; gap: 7px; font-size: 11px; }
     .hero-trust svg { width: 29px; height: 29px; }
-    .hero-photo-placeholder { min-height: 300px; border-radius: 22px 22px 60px 22px; }
 }
 @media (max-width: 390px) {
     .hero-title { font-size: 42px; }
@@ -181,7 +178,6 @@
     .footer-column h2 { margin-bottom: 12px; }
     .footer-description { max-width: 380px; }
     .footer-bottom-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 9px; padding-top: 16px; padding-bottom: 16px; }
-    .footer-legal { gap: 8px 16px; }
     .footer-whatsapp { width: 100%; max-width: 330px; }
 }
 @media (max-width: 900px) {

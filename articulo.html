@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Artículos de nutrición clínica y alimentación saludable.">
+    <meta name="author" content="Nutrición Clínica">
+    <meta name="theme-color" content="#075447">
+
+    <title>Blog | Nutrición Clínica</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dynamic.css">
+</head>
+
+<body>
+
+    <!-- Iconos reutilizables -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="brand-mark" viewBox="0 0 48 48" fill="none">
+        <path d="M24 16C13 16 7 23 9 33c2 9 11 12 15 12s13-3 15-12c2-10-4-17-15-17Z" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M24 16c-1-8 3-12 10-13 0 7-3 11-10 13ZM24 16c-4-7-9-8-13-6 3 5 7 7 13 6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M20 29c2-3 6-3 8 0 2 3-1 6-4 8-3-2-6-5-4-8Z" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 3v4M8 3v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="whatsapp" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2.2 22l5.2-1.36A10 10 0 1 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.09.81.82-3.01-.2-.31a8.2 8.2 0 1 1 6.95 3.83Zm4.5-6.14c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.56.13-.17.25-.64.81-.78.98-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.52.11-.11.25-.29.38-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.08s.9 2.41 1.02 2.58c.13.17 1.77 2.7 4.29 3.79.6.26 1.06.42 1.42.54.6.19 1.14.17 1.57.1.48-.07 1.48-.6 1.69-1.19.21-.59.21-1.1.15-1.2-.06-.1-.23-.17-.48-.29Z"/>
+      </symbol>
+    </svg>
+
+
+    <!-- =================================
+         HEADER / NAVEGACIÓN PRINCIPAL
+    ================================== -->
+
+    <header class="header" id="header">
+
+        <div class="container header-container">
+
+            <!-- LOGOTIPO -->
+            <a href="index.html#inicio" class="brand" aria-label="Nutrición Clínica - Inicio">
+
+                <div class="brand-icon">
+                    <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#brand-mark"></use></svg>
+                </div>
+
+                <div class="brand-text">
+
+                    <span class="brand-name">
+                        Nutrición Clínica
+                    </span>
+
+                    <span class="brand-description">
+                        Lic. en Nutrición
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- BOTÓN MENÚ MÓVIL -->
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <!-- NAVEGACIÓN -->
+            <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
+
+                <ul class="nav-list">
+
+                    <li>
+                        <a href="index.html#inicio" class="nav-link">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#servicios" class="nav-link">
+                            Servicios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#sobre-mi" class="nav-link">
+                            Sobre mí
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#metodologia" class="nav-link">
+                            Metodología
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#blog" class="nav-link active">
+                            Blog
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#contacto" class="nav-link">
+                            Contacto
+                        </a>
+                    </li>
+
+                </ul>
+
+
+                <!-- BOTÓN AGENDAR CONSULTA -->
+                <a href="index.html#contacto" class="btn-appointment">
+
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"></use></svg>
+                    Agendar consulta
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="article-page" id="contenido">
+        <div class="container article-container">
+
+            <a class="article-back" href="index.html#blog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al blog</a>
+
+            <!-- Estado: cargando / no encontrado / no disponible -->
+            <div class="article-state" data-article-state role="status" aria-live="polite">
+                <div class="article-state-loading" aria-hidden="true"></div>
+                <p>Cargando artículo...</p>
+                <noscript><p>Activa JavaScript para leer este artículo. <a href="index.html#blog">Volver al blog</a></p></noscript>
+            </div>
+
+            <article class="article" data-article aria-labelledby="article-title" hidden>
+                <header class="article-header">
+                    <div class="article-meta">
+                        <span class="blog-category" data-article-category hidden></span>
+                        <time class="article-date" data-article-date hidden></time>
+                    </div>
+                    <h1 class="article-title" id="article-title" data-article-title></h1>
+                    <p class="article-excerpt" data-article-excerpt hidden></p>
+                </header>
+                <figure class="article-figure" data-article-figure hidden>
+                    <img data-article-image alt="" width="1600" height="900" decoding="async">
+                </figure>
+                <div class="article-body" data-article-body></div>
+            </article>
+
+            <aside class="article-cta" aria-labelledby="article-cta-title">
+                <div>
+                    <h2 id="article-cta-title">¿Quieres una orientación personalizada?</h2>
+                    <p>Agenda tu consulta y recibe un plan nutricional adaptado a tus necesidades.</p>
+                </div>
+                <a class="footer-whatsapp" href="https://wa.me/593981022020?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>Agendar por WhatsApp</a>
+            </aside>
+
+        </div>
+    </main>
+
+
+    <!-- =================================
+         FOOTER / PIE DE PÁGINA
+    ================================== -->
+
+    <footer class="footer" id="contacto">
+        <div class="container footer-container">
+            <div class="footer-columns">
+                <section class="footer-column footer-brand" aria-labelledby="footer-brand-title">
+                    <a href="index.html#inicio" class="footer-brand-link" aria-label="Nutrición Clínica, ir al inicio">
+                        <span class="footer-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#brand-mark"></use></svg></span>
+                        <span><strong id="footer-brand-title">Nutrición Clínica</strong><span>Lic. en Nutrición</span></span>
+                    </a>
+                    <p class="footer-description">Cuidar tu alimentación es invertir en tu salud. Atención nutricional personalizada basada en evidencia científica.</p>
+                </section>
+
+                <nav class="footer-column" aria-labelledby="footer-nav-title">
+                    <h2 id="footer-nav-title">Navegación</h2>
+                    <ul class="footer-link-list">
+                        <li><a href="index.html#inicio">Inicio</a></li>
+                        <li><a href="index.html#servicios">Servicios</a></li>
+                        <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+                        <li><a href="index.html#metodologia">Metodología</a></li>
+                        <li><a href="index.html#blog">Blog</a></li>
+                        <li><a href="index.html#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-column" aria-labelledby="footer-services-title">
+                    <h2 id="footer-services-title">Servicios</h2>
+                    <ul class="footer-link-list">
+                        <li><a href="index.html#servicios">Nutrición clínica</a></li>
+                        <li><a href="index.html#servicios">Diabetes</a></li>
+                        <li><a href="index.html#servicios">Hipertensión</a></li>
+                        <li><a href="index.html#servicios">Sobrepeso y obesidad</a></li>
+                        <li><a href="index.html#servicios">Hipotiroidismo</a></li>
+                        <li><a href="index.html#servicios">Salud digestiva</a></li>
+                    </ul>
+                </nav>
+
+                <section class="footer-column footer-contact" aria-labelledby="footer-contact-title">
+                    <h2 id="footer-contact-title">Contacto</h2>
+                    <ul class="footer-contact-list">
+                        <li data-contact="whatsapp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4A8 8 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 8.5c.5 2.8 2 4.3 4.8 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><strong>WhatsApp</strong><span>+593 98 102 2020</span></span></li>
+                    </ul>
+                    <a class="footer-whatsapp" href="https://wa.me/593981022020?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>Escríbeme por WhatsApp</a>
+                </section>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p>© 2026 Nutrición Clínica. Todos los derechos reservados.</p>
+                    
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Configuración generada (js/env.js). Si no existe, se muestra un aviso amable. -->
+    <script src="js/env.js"></script>
+
+    <script src="js/navigation.js" defer></script>
+
+    <script type="module" src="js/content-loader.js"></script>
+
+    <script>
+        // Si el módulo del artículo no puede cargarse, se muestra un aviso en lugar de "Cargando...".
+        window.ncArticleFallback = function () {
+            var box = document.querySelector('[data-article-state]');
+            if (!box) return;
+            var title = document.createElement('h1');
+            title.textContent = 'El blog no está disponible';
+            var text = document.createElement('p');
+            text.textContent = 'En este momento no podemos mostrar el artículo. Inténtalo de nuevo más tarde.';
+            var link = document.createElement('a');
+            link.className = 'blog-all-link';
+            link.href = 'index.html#blog';
+            link.textContent = 'Ver artículos del blog';
+            box.replaceChildren(title, text, link);
+        };
+    </script>
+
+    <script type="module" src="js/article.js" onerror="window.ncArticleFallback()"></script>
+
+</body>
+
+</html>

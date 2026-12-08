@@ -1,7 +1,4 @@
-﻿(() => {
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
-
+(() => {
     const selectors = [
         '.hero-content',
         '.hero-visual',
@@ -18,18 +15,16 @@
         '.footer-column',
         '.footer-bottom-inner'
     ];
-    const elements = document.querySelectorAll(selectors.join(','));
-    if (!elements.length) return;
-
-    elements.forEach(element => element.classList.add('js-reveal'));
-    document.documentElement.classList.add('js-reveal-ready');
-
     const staggerGroups = ['.service-card', '.methodology-steps > li', '.blog-card', '.footer-column'];
-    staggerGroups.forEach(selector => {
-        document.querySelectorAll(selector).forEach((element, index) => {
-            element.style.setProperty('--reveal-delay', `${Math.min(index * 80, 240)}ms`);
-        });
-    });
+
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const enabled = !reduceMotion && 'IntersectionObserver' in window;
+
+    // Sin animación: refresh() no hace nada y el contenido se muestra tal cual.
+    if (!enabled) {
+        window.NCReveal = Object.freeze({ refresh: () => {} });
+        return;
+    }
 
     const observer = new IntersectionObserver((entries, activeObserver) => {
         entries.forEach(entry => {
@@ -42,11 +37,37 @@
         rootMargin: '0px 0px -6% 0px'
     });
 
-    elements.forEach(element => observer.observe(element));
+    const applyStagger = () => {
+        staggerGroups.forEach(selector => {
+            document.querySelectorAll(selector).forEach((element, index) => {
+                element.style.setProperty('--reveal-delay', `${Math.min(index * 80, 240)}ms`);
+            });
+        });
+    };
 
-    // Fail-safe for local previews or browsers where observer callbacks are delayed.
-    window.setTimeout(() => {
-        elements.forEach(element => element.classList.add('is-visible'));
-        observer.disconnect();
-    }, 1200);
+    // Prepara (o vuelve a preparar) los elementos revelables, incluidos los
+    // insertados dinámicamente por content-loader.js.
+    const refresh = () => {
+        const pending = [];
+        document.querySelectorAll(selectors.join(',')).forEach(element => {
+            element.classList.add('js-reveal');
+            if (!element.classList.contains('is-visible')) pending.push(element);
+        });
+        if (!pending.length) return;
+
+        document.documentElement.classList.add('js-reveal-ready');
+        applyStagger();
+        pending.forEach(element => observer.observe(element));
+
+        // Fail-safe for local previews or browsers where observer callbacks are delayed.
+        window.setTimeout(() => {
+            pending.forEach(element => {
+                element.classList.add('is-visible');
+                observer.unobserve(element);
+            });
+        }, 1200);
+    };
+
+    window.NCReveal = Object.freeze({ refresh });
+    refresh();
 })();

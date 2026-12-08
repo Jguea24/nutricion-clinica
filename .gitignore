@@ -1,0 +1,12 @@
+# Variables de entorno locales (nunca se suben)
+.env
+.env.*
+!.env.example
+
+# Archivo generado a partir de las variables de entorno
+js/env.js
+
+# Sistema / editor
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,97 @@
+rules_version = '2';
+
+// Reglas de Firestore — Nutrición Clínica
+// Fuente de verdad: firebase/CONTRATO.md (sección 4).
+// Lectura pública del contenido; escritura solo administradores (admins/{uid}).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Funciones auxiliares ----------
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Documento completo tal como quedará después de escribir.
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Si el campo existe, debe ser número.
+    function positionOk() {
+      return !('position' in incoming()) || incoming().position is number;
+    }
+
+    // Si el campo existe, debe ser booleano.
+    function boolOk(field) {
+      return !(field in incoming()) || incoming()[field] is bool;
+    }
+
+    // slug obligatorio: minúsculas, números y guiones.
+    function slugOk() {
+      return incoming().slug is string
+        && incoming().slug.matches('^[a-z0-9]+(-[a-z0-9]+)*$');
+    }
+
+    // ---------- admins ----------
+    // Cada usuario puede leer su propio documento (para saber si es admin).
+    // Los administradores ven y gestionan la lista desde el panel.
+    // Nadie puede quitarse permisos a sí mismo (así nunca se queda el sitio sin administrador).
+    function adminDocOk() {
+      return incoming().keys().hasOnly(['email', 'name', 'createdAt', 'updatedAt', 'createdBy'])
+        && incoming().email is string
+        && incoming().email.size() <= 200
+        && (!('name' in incoming()) || (incoming().name is string && incoming().name.size() <= 100));
+    }
+
+    match /admins/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create, update: if isAdmin() && adminDocOk();
+      allow delete: if isAdmin() && request.auth.uid != uid;
+    }
+
+    // ---------- settings ----------
+    match /settings/{key} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ---------- heroSlides ----------
+    match /heroSlides/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && positionOk() && boolOk('isActive');
+      allow delete: if isAdmin();
+    }
+
+    // ---------- services ----------
+    match /services/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && slugOk() && positionOk() && boolOk('isActive');
+      allow delete: if isAdmin();
+    }
+
+    // ---------- methodologySteps ----------
+    match /methodologySteps/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && positionOk();
+      allow delete: if isAdmin();
+    }
+
+    // ---------- blogPosts ----------
+    // Público: solo artículos publicados. Las consultas públicas deben incluir
+    // where('published', '==', true) para que la regla las permita.
+    match /blogPosts/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update: if isAdmin() && slugOk() && boolOk('published');
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Todo lo demás: denegado ----------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

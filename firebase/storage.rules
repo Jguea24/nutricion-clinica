@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Reglas de Cloud Storage — Nutrición Clínica
+// Fuente de verdad: firebase/CONTRATO.md (secciones 4 y 5).
+// Fotos en media/** : lectura pública; subir/reemplazar/borrar solo administradores.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    // Archivo nuevo: imagen de menos de 5 MB.
+    function validImage() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /media/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validImage();
+      allow delete: if isAdmin();
+    }
+
+    // Todo lo demás: denegado.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

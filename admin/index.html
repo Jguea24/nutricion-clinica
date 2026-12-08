@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#075447">
+    <title>Panel administrativo · Nutrición Clínica</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <a class="skip-link" href="#app">Saltar al contenido</a>
+
+    <div id="app" class="app" tabindex="-1" aria-live="polite">
+        <div class="screen screen-center">
+            <div class="loader" role="status">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Cargando panel…</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+    <noscript>
+        <p class="noscript">El panel administrativo necesita JavaScript activado.</p>
+    </noscript>
+
+    <script src="../js/env.js"></script>
+    <script>
+        // Aviso si el módulo del panel no llega a arrancar (p. ej. abierto como file:// o sin conexión).
+        setTimeout(function () {
+            if (window.__ncAdminBooted) return;
+            var app = document.getElementById('app');
+            var p = document.createElement('p');
+            p.className = 'boot-error';
+            p.textContent = location.protocol === 'file:'
+                ? 'El panel debe abrirse desde un servidor (por ejemplo, npm run dev o GitHub Pages), no como archivo local.'
+                : 'El panel está tardando en cargar. Revisa tu conexión a internet y recarga la página.';
+            var screen = app.querySelector('.screen');
+            if (!screen) return;
+            screen.textContent = '';
+            screen.appendChild(p);
+        }, location.protocol === 'file:' ? 1500 : 15000);
+    </script>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

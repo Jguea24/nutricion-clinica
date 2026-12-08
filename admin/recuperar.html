@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#075447">
+    <title>Recuperar contraseña · Panel administrativo</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div id="app" class="app" tabindex="-1">
+        <main class="screen screen-center">
+            <div class="auth-card">
+                <div class="brand">
+                    <img src="../assets/icons/favicon.svg" alt="" width="36" height="36" class="brand-logo">
+                    <div>
+                        <p class="brand-name">Nutrición Clínica</p>
+                        <p class="brand-sub">Panel administrativo</p>
+                    </div>
+                </div>
+
+                <h1 class="auth-title">Recuperar contraseña</h1>
+                <p class="muted" id="reset-intro">Escribe el correo de tu cuenta de administrador. Te enviaremos un enlace para crear una contraseña nueva.</p>
+
+                <form class="form" id="reset-form" novalidate>
+                    <div class="field">
+                        <label class="field-label" for="reset-email">Correo electrónico</label>
+                        <input class="input" type="email" id="reset-email" name="email" required autocomplete="username" inputmode="email" aria-describedby="reset-intro">
+                    </div>
+                    <p class="form-error" id="reset-error" role="alert" hidden></p>
+                    <button class="btn btn-primary btn-block" type="submit" id="reset-submit" disabled>Enviar enlace</button>
+                </form>
+
+                <div class="reset-done" id="reset-done" role="status" tabindex="-1" hidden>
+                    <p class="note"><strong>Revisa tu correo.</strong> Si <span id="reset-sent-to"></span> está registrado, recibirás en unos minutos un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.</p>
+                    <button class="btn btn-ghost btn-block" type="button" id="reset-again">Enviar a otro correo</button>
+                </div>
+
+                <p class="reset-back"><a class="link-button" href="./">Volver a iniciar sesión</a></p>
+            </div>
+        </main>
+    </div>
+
+    <noscript>
+        <p class="noscript">Esta página necesita JavaScript activado.</p>
+    </noscript>
+
+    <script src="../js/env.js"></script>
+    <script type="module" src="recuperar.js"></script>
+</body>
+</html>

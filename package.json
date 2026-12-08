@@ -1,0 +1,15 @@
+{
+  "name": "nutricion-clinica",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Sitio de Nutrición Clínica con panel administrativo y Supabase",
+  "type": "module",
+  "scripts": {
+    "env": "node scripts/build-env.mjs",
+    "dev": "node scripts/build-env.mjs && node scripts/dev-server.mjs",
+    "serve": "node scripts/dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

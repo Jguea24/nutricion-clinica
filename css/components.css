@@ -56,16 +56,7 @@
 .hero-trust li + li { border-left: 1px solid rgba(7, 84, 71, .25); }
 .hero-trust svg { width: 34px; height: 34px; flex: 0 0 auto; color: var(--primary-color); }
 .hero-visual { position: relative; min-width: 0; animation: hero-arrive .85s .08s ease-out both; }
-.hero-photo-placeholder { display: grid; min-height: 430px; place-items: center; overflow: hidden; border-radius: 26px 26px 90px 26px; background: radial-gradient(ellipse at 78% 17%, rgba(131,201,74,.25), transparent 28%), linear-gradient(135deg, #e6f2eb, #f9fbf8 48%, #dcebe3); box-shadow: 0 22px 55px rgba(23,43,53,.13); }
-.photo-placeholder-card { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 26px; border: 1px solid rgba(7,84,71,.13); border-radius: 18px; background: rgba(255,255,255,.78); color: var(--secondary-color); text-align: center; }
-.photo-placeholder-card svg { width: 42px; height: 42px; color: var(--primary-color); }
-.photo-placeholder-card strong { font-size: 15px; }
-.photo-placeholder-card span { color: var(--muted-color); font-size: 12px; }
 @keyframes hero-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; border-radius: inherit; }
-.hero-photo-placeholder { position: relative; }
-.hero-photo-placeholder:not(.is-fallback) .photo-placeholder-card { display: none; }
-.hero-photo-placeholder.is-fallback .hero-photo { display: none; }
 /* Servicios */
 .services { padding: 34px 0 44px; background: var(--white); }
 .services-container { max-width: 1320px; }
@@ -196,10 +187,6 @@
 .footer-logo { display: block; width: 48px; height: 48px; color: var(--accent-color); }
 .footer-logo svg { display: block; width: 100%; height: 100%; }
 .footer-description { max-width: 310px; margin-top: 16px; color: #D6E9DF; font-size: 13px; line-height: 1.65; }
-.footer-socials { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
-.footer-social-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(214, 233, 223, .65); border-radius: 50%; color: var(--white); }
-.footer-social-icon svg { width: 18px; height: 18px; }
-.footer-pending-note { margin-top: 8px; color: #D6E9DF; font-size: 10px; line-height: 1.4; }
 .footer-link-list, .footer-contact-list { display: grid; gap: 9px; padding: 0; list-style: none; }
 .footer-link-list a { display: inline-block; color: #D6E9DF; font-size: 13px; line-height: 1.35; transition: color .2s ease, transform .2s ease; }
 .footer-link-list a:hover, .footer-link-list a:focus-visible { color: var(--accent-color); transform: translateX(3px); }
@@ -214,8 +201,6 @@
 .footer-bottom { border-top: 1px solid rgba(214, 233, 223, .25); }
 .footer-bottom-inner { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 18px; }
 .footer-bottom-inner > p { color: #D6E9DF; font-size: 11px; }
-.footer-legal { display: flex; flex-wrap: wrap; gap: 20px; color: #D6E9DF; font-size: 11px; }
-.footer-legal em { color: rgba(214, 233, 223, .68); font-size: 10px; font-style: normal; }
 /* Carrusel completo del Hero */
 .hero-carousel { position: relative; width: 100%; overflow: hidden; isolation: isolate; touch-action: pan-y; }
 .hero-carousel-track { display: flex; width: 300%; align-items: stretch; transition: transform .65s cubic-bezier(.22,.7,.2,1); }
@@ -252,7 +237,9 @@
 
 /* Pantalla de bienvenida */
 body.preloader-active { overflow: hidden; }
-.preloader { position: fixed; z-index: 2000; inset: 0; display: grid; place-items: center; padding: 24px; background: var(--white); opacity: 1; visibility: visible; transition: opacity .55s ease, visibility .55s ease; }
+.preloader { position: fixed; z-index: 2000; inset: 0; display: grid; place-items: center; padding: 24px; background: var(--white); opacity: 1; visibility: visible; transition: opacity .55s ease, visibility .55s ease; animation: preloader-failsafe .4s ease 6s forwards; }
+/* Respaldo: si el JavaScript no llega a ejecutarse, la pantalla de carga se oculta sola. */
+@keyframes preloader-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 .preloader.is-hiding { opacity: 0; visibility: hidden; pointer-events: none; }
 .preloader-content { display: flex; width: min(100%, 320px); flex-direction: column; align-items: center; text-align: center; }
 .preloader-logo { display: grid; width: 94px; height: 94px; place-items: center; margin-bottom: 18px; border-radius: 28px; background: var(--background-color); color: var(--primary-color); animation: preloader-logo-in .8s cubic-bezier(.2,.7,.25,1) both; }
@@ -263,7 +250,9 @@ body.preloader-active { overflow: hidden; }
 @keyframes preloader-logo-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
 @keyframes preloader-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-    .preloader, .preloader-logo, .preloader-spinner { animation: none; transition-duration: .01ms; }
+    .preloader-logo, .preloader-spinner { animation: none; }
+    .preloader { transition-duration: .01ms; }
+    .preloader-logo, .preloader-spinner { transition-duration: .01ms; }
     .preloader-logo { opacity: 1; transform: none; }
     .preloader-spinner { border-top-color: var(--primary-color); }
 }
