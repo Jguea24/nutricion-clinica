@@ -58,7 +58,7 @@ Se crea a mano en la consola de Firebase. Nadie lo escribe desde el navegador.
 
 - `brand` → `{ name: "Nutrición Clínica", subtitle: "Lic. en Nutrición" }`
 - `nutritionist` → `{ name: "", credentials: "" }` (vacío = no se muestra)
-- `contact` → `{ whatsapp: "593981022020", whatsappMessage: "...", email: "", address: "", hours: "", mapsQuery: "Nutricionista Lisseth Gutiérrez, Av. Tsafiqui, Santo Domingo, Ecuador", mapsCoords: "-0.261062,-79.169563" }` (vacíos = no se muestran; `mapsQuery` = nombre en Google Maps o dirección para la sección Ubicación; vacío = sección oculta; ausente = HTML estático; `mapsCoords` = "lat,lng" opcional que centra el mapa)
+- `contact` → `{ whatsapp: "593981254952", whatsappMessage: "...", email: "", address: "", hours: "", mapsQuery: "Nutricionista Lisseth Gutiérrez, Av. Tsafiqui, Santo Domingo, Ecuador", mapsCoords: "-0.261062,-79.169563" }` (vacíos = no se muestran; `mapsQuery` = nombre en Google Maps o dirección para la sección Ubicación; vacío = sección oculta; ausente = HTML estático; `mapsCoords` = "lat,lng" opcional que centra el mapa)
 - `social` → `{ instagram: "", facebook: "", tiktok: "", youtube: "" }` (URLs https; vacíos = no se muestran)
 - `about` → `{ eyebrow, title, intro, imageUrl, imagePath, imageAlt, caption, highlights: [{ title, text }] }` (exactamente 3 highlights; iconos fijos por posición)
 - `servicesHeading` → `{ eyebrow, title, subtitle }`

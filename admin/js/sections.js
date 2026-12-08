@@ -262,7 +262,7 @@ export const SECTIONS = [
                 key: 'contact', title: 'Contacto',
                 defaults: { whatsapp: '', whatsappMessage: '', email: '', address: '', hours: '', mapsQuery: 'Nutricionista Lisseth Gutiérrez, Av. Tsafiqui, Santo Domingo, Ecuador', mapsCoords: '-0.261062,-79.169563' },
                 fields: [
-                    { name: 'whatsapp', label: 'WhatsApp', type: 'tel', inputMode: 'numeric', pattern: '[0-9]{8,15}', patternHelp: 'Escribe solo números con código de país, sin + ni espacios (ej. 593981022020).', help: 'Solo números con código de país (ej. 593981022020).', maxLength: 15 },
+                    { name: 'whatsapp', label: 'WhatsApp', type: 'tel', inputMode: 'numeric', pattern: '[0-9]{8,15}', patternHelp: 'Escribe solo números con código de país, sin + ni espacios (ej. 593981254952).', help: 'Solo números con código de país (ej. 593981254952).', maxLength: 15 },
                     { name: 'whatsappMessage', label: 'Mensaje inicial de WhatsApp', type: 'textarea', rows: 2, maxLength: 300 },
                     { name: 'email', label: 'Correo electrónico', type: 'email', maxLength: 120 },
                     { name: 'address', label: 'Dirección', maxLength: 200 },

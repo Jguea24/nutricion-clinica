@@ -24,7 +24,7 @@ export const seedData = {
             credentials: ''
         },
         contact: {
-            whatsapp: '593981022020',
+            whatsapp: '593981254952',
             whatsappMessage: WHATSAPP_MESSAGE,
             email: '',
             address: '',
