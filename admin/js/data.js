@@ -116,7 +116,7 @@ export async function seedContent(seedData) {
         report.settings.push(key);
     }
 
-    const collections = ['heroSlides', 'services', 'methodologySteps', 'blogPosts'];
+    const collections = ['heroSlides', 'services', 'methodologySteps', 'blogPosts', 'faqs'];
     for (const name of collections) {
         const items = Array.isArray(seedData && seedData[name]) ? seedData[name] : [];
         if (!items.length) continue;

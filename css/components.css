@@ -91,8 +91,13 @@
 .about-visual { position: relative; min-width: 0; padding: 18px 20px 22px 0; animation: about-enter .7s ease-out both; }
 .about-photo-backdrop { position: absolute; top: 0; left: 18px; width: 82%; height: 86%; border-radius: 28px 90px 28px 28px; background: linear-gradient(145deg, rgba(131,201,74,.34), rgba(7,133,104,.12)); }
 .about-photo-frame { position: relative; z-index: 1; width: 100%; overflow: hidden; border: 7px solid var(--white); border-radius: 24px 24px 90px 24px; background: #e7f1eb; box-shadow: 0 20px 46px rgba(23,43,53,.15); }
-.about-photo-frame img { display: block; width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: center 38%; }
-.about-photo-frame figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 16px 20px; background: linear-gradient(transparent, rgba(7, 49, 42, .78)); color: var(--white); font-size: 13px; font-weight: 600; }
+/* La foto usa su proporción real (vertical u horizontal) para verse completa; solo se limita la altura máxima. */
+.about-photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: cover; object-position: center top; }
+/* Ancho de la columna de la foto acotado para que una foto vertical se vea entera sin ocupar demasiado alto. */
+.about-visual { width: 100%; max-width: 460px; justify-self: center; }
+/* Pie de foto como franja debajo de la imagen (ya no tapa la foto). Deja espacio a la esquina redondeada. */
+.about-photo-frame figcaption { position: relative; padding: 14px 64px 16px 20px; background: var(--secondary-color); color: var(--white); font-size: 13.5px; font-weight: 600; line-height: 1.45; letter-spacing: .005em; }
+.about-photo-frame figcaption::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 8px; border-radius: 3px; background: var(--accent-color); }
 .about-leaf { position: absolute; z-index: 2; display: block; width: 54px; height: 27px; border: 3px solid var(--primary-color); border-radius: 100% 0 100% 0; opacity: .8; transform: rotate(-25deg); }
 .about-leaf::after { position: absolute; top: 12px; left: 4px; width: 42px; height: 2px; background: var(--primary-color); content: ""; transform: rotate(-10deg); }
 .about-leaf-one { right: 0; bottom: 74px; }
@@ -176,7 +181,7 @@
 /* Footer y contacto */
 .footer { overflow: hidden; background: var(--secondary-color); color: var(--white); }
 .footer-container { max-width: 1320px; }
-.footer-columns { display: grid; grid-template-columns: 1.2fr .72fr .95fr 1.3fr; gap: clamp(24px, 3.4vw, 48px); padding-top: 44px; padding-bottom: 38px; }
+.footer-columns { display: grid; grid-template-columns: 1.3fr .9fr 1.3fr; gap: clamp(24px, 3.4vw, 48px); padding-top: 44px; padding-bottom: 38px; }
 .footer-column { min-width: 0; }
 .footer-column + .footer-column { padding-left: clamp(18px, 2.3vw, 30px); border-left: 1px solid rgba(214, 233, 223, .28); }
 .footer-column h2 { margin-bottom: 17px; color: var(--white); font-size: 17px; font-weight: 750; letter-spacing: -.02em; }

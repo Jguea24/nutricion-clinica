@@ -11,7 +11,6 @@ import { NC } from './firebase-client.js';
 
     // Imágenes locales que tienen variante -768.webp para srcset.
     const LOCAL_RESPONSIVE = new Set([
-        'assets/images/nutricionista.webp',
         'assets/images/blog-alimentacion-equilibrada.webp',
         'assets/images/blog-habitos-saludables.webp',
         'assets/images/blog-hipertension.webp'
@@ -29,6 +28,7 @@ import { NC } from './firebase-client.js';
     });
 
     const finish = detail => {
+        window.__ncContentLoaded = true; // la pantalla de carga lo consulta si llega tarde
         document.dispatchEvent(new CustomEvent('nc:content-loaded', { detail }));
     };
 
@@ -104,15 +104,21 @@ import { NC } from './firebase-client.js';
         return date && !Number.isNaN(date.getTime()) ? date : null;
     };
 
+    // Acepta también el formato local de Ecuador (09…) y lo pasa a internacional (5939…).
+    const phoneDigits = raw => {
+        const digits = String(raw ?? '').replace(/\D/g, '');
+        return /^0\d{9}$/.test(digits) ? `593${digits.slice(1)}` : digits;
+    };
+
     const whatsappHref = contact => {
-        const number = String(contact.whatsapp ?? '').replace(/\D/g, '');
+        const number = phoneDigits(contact.whatsapp);
         if (number.length < 8) return '';
         const message = str(contact.whatsappMessage);
         return `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
     };
 
     const formatPhone = raw => {
-        const number = String(raw ?? '').replace(/\D/g, '');
+        const number = phoneDigits(raw);
         if (/^593\d{9}$/.test(number)) {
             return `+593 ${number.slice(3, 5)} ${number.slice(5, 8)} ${number.slice(8)}`;
         }
@@ -588,6 +594,97 @@ import { NC } from './firebase-client.js';
         return true;
     };
 
+    /* ---------- Reseñas ---------- */
+
+    const STAR_PATH = 'm12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z';
+    const starsNode = (count, total = 5) => {
+        const wrap = el('span', 'reviews-stars');
+        wrap.setAttribute('role', 'img');
+        wrap.setAttribute('aria-label', `${count} de ${total} estrellas`);
+        for (let i = 0; i < count; i++) {
+            const svg = svgNode('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+            svg.appendChild(svgNode('path', { d: STAR_PATH, fill: 'currentColor' }));
+            wrap.appendChild(svg);
+        }
+        return wrap;
+    };
+    const httpsUrl = value => (/^https:\/\/[^\s]+$/i.test(str(value)) ? str(value) : '');
+
+    const applyReviewsSettings = reviews => {
+        let changed = false;
+        changed = applyHeading(reviews, {
+            eyebrow: '.reviews-eyebrow',
+            title: '#reviews-title',
+            subtitle: '.reviews-heading > p:last-child'
+        }) || changed;
+        const writeUrl = httpsUrl(reviews.writeReviewUrl);
+        const googleUrl = httpsUrl(reviews.googleUrl);
+        if (writeUrl) { $$('[data-reviews-write]').forEach(a => a.setAttribute('href', writeUrl)); changed = true; }
+        if (googleUrl) { $$('[data-reviews-google]').forEach(a => a.setAttribute('href', googleUrl)); changed = true; }
+
+        // Resumen «4,9 ★ · 27 reseñas en Google» (solo si se escribió la calificación)
+        const rating = parseFloat(str(reviews.rating).replace(',', '.'));
+        const count = parseInt(str(reviews.count), 10);
+        const summary = $('[data-reviews-summary]');
+        if (summary && rating >= 1 && rating <= 5) {
+            setText($('[data-reviews-rating]', summary), rating.toLocaleString('es-EC', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+            const countNode = $('[data-reviews-count]', summary);
+            if (countNode) countNode.textContent = count > 0 ? `· ${count} ${count === 1 ? 'reseña' : 'reseñas'} en Google` : 'en Google';
+            summary.setAttribute('aria-label', `Calificación ${rating} de 5 en Google`);
+            summary.hidden = false;
+            changed = true;
+        }
+        return changed;
+    };
+
+    const renderTestimonials = rows => {
+        const list = $('[data-reviews-list]');
+        if (!list) return false;
+        const items = rows.filter(row => isObject(row) && str(row.text) && str(row.name)).map(row => {
+            const item = el('li');
+            const card = el('article', 'review-card');
+            const rating = Math.min(5, Math.max(1, parseInt(str(row.rating), 10) || 5));
+            card.appendChild(starsNode(rating));
+            card.appendChild(el('p', 'review-text', str(row.text)));
+            const author = el('footer', 'review-author');
+            const name = str(row.name);
+            const avatar = el('span', 'review-avatar', name.charAt(0).toLocaleUpperCase('es'));
+            avatar.setAttribute('aria-hidden', 'true');
+            const info = el('div');
+            info.appendChild(el('strong', '', name));
+            const meta = [str(row.date), 'Reseña de Google'].filter(Boolean).join(' · ');
+            info.appendChild(el('span', '', str(row.source) || meta));
+            author.append(avatar, info);
+            card.appendChild(author);
+            item.appendChild(card);
+            return item;
+        });
+        if (!items.length) return false;
+        list.replaceChildren(...items);
+        return true;
+    };
+
+    /* ---------- Preguntas frecuentes ---------- */
+
+    const renderFaqs = rows => {
+        const list = $('[data-faq-list]');
+        const template = list ? $('.faq-item', list) : null;
+        if (!list || !template) return false;
+        const items = rows.filter(row => isObject(row) && str(row.question) && str(row.answer)).map(row => {
+            const item = template.cloneNode(true);
+            item.open = false;
+            const summary = $('summary', item);
+            const icon = $('svg', summary);
+            summary.replaceChildren(document.createTextNode(str(row.question)));
+            if (icon) summary.appendChild(icon);
+            setText($('p', item), str(row.answer));
+            return item;
+        });
+        if (!items.length) return false;
+        list.replaceChildren(...items);
+        return true;
+    };
+
     /* ---------- Metodología ---------- */
 
     const renderMethodology = rows => {
@@ -727,15 +824,19 @@ import { NC } from './firebase-client.js';
                 readDocs(getDocs(collection(db, 'heroSlides'))),
                 readDocs(getDocs(collection(db, 'services'))),
                 readDocs(getDocs(collection(db, 'methodologySteps'))),
-                readDocs(getDocs(query(collection(db, 'blogPosts'), where('published', '==', true))))
+                readDocs(getDocs(query(collection(db, 'blogPosts'), where('published', '==', true)))),
+                readDocs(getDocs(collection(db, 'testimonials'))),
+                readDocs(getDocs(collection(db, 'faqs')))
             );
         }
 
         const results = await Promise.allSettled(reads);
-        const [settingsRows, heroAll, serviceAll, stepAll, postRows] = results.map(result => (result.status === 'fulfilled' ? result.value : null));
+        const [settingsRows, heroAll, serviceAll, stepAll, postRows, testimonialAll, faqAll] = results.map(result => (result.status === 'fulfilled' ? result.value : null));
         const heroRows = activeSorted(heroAll);
         const serviceRows = activeSorted(serviceAll);
         const stepRows = stepAll ? [...stepAll].sort(byPosition) : null;
+        const testimonialRows = activeSorted(testimonialAll);
+        const faqRows = activeSorted(faqAll);
         await domReady;
 
         const rendered = [];
@@ -774,6 +875,14 @@ import { NC } from './firebase-client.js';
                         ctaText: '#methodology-cta-title + p'
                     }));
                 }
+                if (settings.reviews) mark('reviewsSettings', () => applyReviewsSettings(settings.reviews));
+                if (settings.faqHeading) {
+                    mark('faqHeading', () => applyHeading(settings.faqHeading, {
+                        eyebrow: '.faq-eyebrow',
+                        title: '#faq-title',
+                        subtitle: '.faq-heading > p:last-child'
+                    }));
+                }
                 if (settings.blogHeading) {
                     mark('blogHeading', () => applyHeading(settings.blogHeading, {
                         eyebrow: '.blog-eyebrow',
@@ -789,6 +898,8 @@ import { NC } from './firebase-client.js';
             if (serviceRows && serviceRows.length) mark('services', () => renderServices(serviceRows));
             if (stepRows && stepRows.length) mark('methodologySteps', () => renderMethodology(stepRows));
             if (postRows && postRows.length) mark('blogPosts', () => renderBlog(postRows));
+            if (testimonialRows && testimonialRows.length) mark('testimonials', () => renderTestimonials(testimonialRows));
+            if (faqRows && faqRows.length) mark('faqs', () => renderFaqs(faqRows));
             window.NCReveal?.refresh();
         }
 

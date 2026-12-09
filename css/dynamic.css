@@ -142,3 +142,10 @@
 .preloader-logo.has-custom-logo .brand-logo-img { width: 64px; height: 64px; }
 .about-signature-mark.has-custom-logo { overflow: hidden; }
 .about-signature-mark.has-custom-logo .brand-logo-img { width: 26px; height: 26px; }
+/* Logo subido con fondo propio: esquinas redondeadas para que no se vea como un recorte */
+.brand-icon.has-custom-logo .brand-logo-img, .footer-logo.has-custom-logo .brand-logo-img { border-radius: 10px; }
+/* Celular: redes sociales con tamaño cómodo para el dedo */
+@media (max-width: 600px) {
+    .footer-socials { margin-top: 16px; gap: 10px; }
+    .footer-social-link { width: 44px; height: 44px; }
+}

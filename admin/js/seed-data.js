@@ -30,7 +30,7 @@ export const seedData = {
             whatsappMessage: WHATSAPP_MESSAGE,
             email: '',
             address: '',
-            hours: '',
+            hours: 'Lunes a viernes: 8:00 a. m. – 5:00 p. m. · Sábado: 9:00 a. m. – 2:00 p. m. · Domingo: 10:00 a. m. – 12:30 p. m.',
             mapsQuery: 'Nutricionista Lisseth Gutiérrez, Av. Tsafiqui, Santo Domingo, Ecuador',
             mapsCoords: '-0.261062,-79.169563'
         },
@@ -44,7 +44,7 @@ export const seedData = {
             eyebrow: 'Conoce a tu nutricionista',
             title: 'Cuidar tu alimentación es invertir en tu salud',
             intro: 'Mi compromiso es acompañarte en el cuidado de tu salud mediante una atención nutricional personalizada, basada en evidencia científica y adaptada a tus necesidades.',
-            imageUrl: 'assets/images/nutricionista.webp',
+            imageUrl: 'assets/images/sobre-mi.webp',
             imagePath: '',
             imageAlt: 'Nutricionista en su consultorio, junto a alimentos saludables',
             caption: 'Nutrición clínica cercana y basada en evidencia',
@@ -75,6 +75,20 @@ export const seedData = {
             ctaTitle: 'Comienza hoy a cuidar tu salud',
             ctaText: 'Agenda tu consulta y recibe una atención nutricional adaptada a tus necesidades.'
         },
+        reviews: {
+            eyebrow: 'Opiniones de pacientes',
+            title: 'Lo que dicen mis pacientes',
+            subtitle: 'Personas reales que confiaron el cuidado de su salud a la Lcda. Lisseth Gutiérrez.',
+            rating: '',
+            count: '',
+            googleUrl: 'https://share.google/bV1ccPv2X1FFZ8rr1',
+            writeReviewUrl: 'https://share.google/bV1ccPv2X1FFZ8rr1'
+        },
+        faqHeading: {
+            eyebrow: 'Preguntas frecuentes',
+            title: 'Resolvemos tus dudas',
+            subtitle: 'Lo que más me preguntan antes de la primera consulta.'
+        },
         blogHeading: {
             eyebrow: 'Blog nutricional',
             title: 'Información para cuidar mejor tu salud',
@@ -90,7 +104,7 @@ export const seedData = {
             title: 'Tu salud también',
             titleHighlight: 'se nutre',
             description: 'Valoración, tratamiento y acompañamiento nutricional personalizado para prevenir, controlar y mejorar enfermedades crónicas.',
-            imageUrl: 'assets/images/nutricionista.webp',
+            imageUrl: 'assets/images/portada-1.webp',
             imagePath: '',
             imageAlt: 'Nutricionista en su consultorio junto a alimentos saludables',
             isActive: true
@@ -245,5 +259,12 @@ export const seedData = {
             published: true,
             publishedAt: '2026-12-01T12:00:00.000Z'
         }
+    ],
+    faqs: [
+        { position: 1, question: "¿Cómo agendo mi cita?", answer: "Escríbeme por WhatsApp al 098 125 4952 y coordinamos el día y la hora que mejor te convengan.", isActive: true },
+        { position: 2, question: "¿Dónde queda el consultorio?", answer: "En la Av. Tsáfiqui y Tulcán, en Santo Domingo de los Tsáchilas. Más abajo, en «Ubicación», tienes el mapa y el botón «Cómo llegar».", isActive: true },
+        { position: 3, question: "¿Qué enfermedades tratas?", answer: "Enfermedades tiroideas, gastrointestinales y renales, obesidad, diabetes, colesterol alto e hipertensión, con un plan de alimentación adaptado a cada caso.", isActive: true },
+        { position: 4, question: "¿Cómo es la primera consulta?", answer: "Conversamos sobre tu historia clínica, tus hábitos y tus objetivos. Con esa información diseño un plan de alimentación personalizado y luego hacemos seguimiento para ajustarlo a tu evolución.", isActive: true },
+        { position: 5, question: "¿Qué debo llevar a la consulta?", answer: "Si tienes exámenes de laboratorio recientes o indicaciones de tu médico, tráelos: ayudan a ajustar mejor tu plan.", isActive: true }
     ]
 };

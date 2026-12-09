@@ -244,8 +244,16 @@ code {
 }
 .sidebar-footer {
     display: grid;
+    flex-shrink: 0;
     gap: 10px;
     margin-top: auto;
+}
+/* Con muchas secciones el menú se desplaza solo, y «Salir» queda siempre visible abajo. */
+.sidebar > .brand { flex-shrink: 0; }
+.sidebar > .nav { flex: 1 1 auto; min-height: 0; margin: 0 -6px; padding: 0 6px; overflow-y: auto; scrollbar-width: thin; }
+@media (min-width: 901px) and (max-height: 820px) {
+    .sidebar { gap: 16px; padding-top: 18px; padding-bottom: 16px; }
+    .nav-link { min-height: 40px; }
 }
 .user-email {
     overflow: hidden;
@@ -597,7 +605,9 @@ code {
     .nav {
         grid-area: nav;
         margin: 0 -12px;
+        padding: 0;
         overflow-x: auto;
+        overflow-y: hidden;
         scrollbar-width: thin;
     }
     .nav-list { display: flex; gap: 2px; padding: 0 8px; }
@@ -700,3 +710,6 @@ code {
 .tab-panel { min-width: 0; }
 .tab-panel > .field-help { margin-top: 8px; }
 .image-remove { justify-content: flex-start; }
+
+/* Tarjeta «Datos del volante»: espacio entre la lista de cambios y el botón */
+.seed-list + .form-actions { margin-top: 16px; }

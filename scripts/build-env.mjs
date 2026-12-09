@@ -14,9 +14,10 @@ const KEYS = [
     'FIREBASE_STORAGE_BUCKET',
     'FIREBASE_MESSAGING_SENDER_ID',
     'FIREBASE_APP_ID',
-    'FIREBASE_STORAGE_ENABLED'
+    'FIREBASE_STORAGE_ENABLED',
+    'GA_MEASUREMENT_ID'
 ];
-const OPTIONAL = new Set(['FIREBASE_MESSAGING_SENDER_ID', 'FIREBASE_STORAGE_ENABLED']);
+const OPTIONAL = new Set(['FIREBASE_MESSAGING_SENDER_ID', 'FIREBASE_STORAGE_ENABLED', 'GA_MEASUREMENT_ID']);
 
 const parseDotEnv = file => {
     const values = {};
@@ -51,6 +52,9 @@ if (config.FIREBASE_PROJECT_ID && !/^[a-z0-9-]{4,40}$/.test(config.FIREBASE_PROJ
 }
 if (config.FIREBASE_STORAGE_ENABLED && !['true', 'false'].includes(config.FIREBASE_STORAGE_ENABLED)) {
     problems.push('FIREBASE_STORAGE_ENABLED debe ser true o false.');
+}
+if (config.GA_MEASUREMENT_ID && !/^G-[A-Z0-9]{4,16}$/.test(config.GA_MEASUREMENT_ID)) {
+    problems.push('GA_MEASUREMENT_ID debe tener la forma G-XXXXXXX (Google Analytics 4).');
 }
 config.FIREBASE_STORAGE_ENABLED = config.FIREBASE_STORAGE_ENABLED || 'false';
 // Protección: nunca se publica una cuenta de servicio (clave privada del Admin SDK).

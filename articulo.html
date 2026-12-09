@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/dynamic.css">
+    <link rel="stylesheet" href="css/marketing.css">
 </head>
 
 <body>
@@ -123,7 +124,7 @@
 
 
                 <!-- BOTÓN AGENDAR CONSULTA -->
-                <a href="index.html#contacto" class="btn-appointment">
+                <a href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." class="btn-appointment" target="_blank" rel="noopener" data-track="whatsapp-encabezado">
 
                     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"></use></svg>
                     Agendar consulta
@@ -191,19 +192,8 @@
                     <p class="footer-description">Cuidar tu alimentación es invertir en tu salud. Atención nutricional personalizada basada en evidencia científica.</p>
                 </section>
 
-                <nav class="footer-column" aria-labelledby="footer-nav-title">
-                    <h2 id="footer-nav-title">Navegación</h2>
-                    <ul class="footer-link-list">
-                        <li><a href="index.html#inicio">Inicio</a></li>
-                        <li><a href="index.html#servicios">Servicios</a></li>
-                        <li><a href="index.html#sobre-mi">Sobre mí</a></li>
-                        <li><a href="index.html#metodologia">Metodología</a></li>
-                        <li><a href="index.html#blog">Blog</a></li>
-                        <li><a href="index.html#contacto">Contacto</a></li>
-                    </ul>
-                </nav>
 
-                <nav class="footer-column" aria-labelledby="footer-services-title">
+                <nav class="footer-column footer-collapsible" aria-labelledby="footer-services-title">
                     <h2 id="footer-services-title">Servicios</h2>
                     <ul class="footer-link-list">
                         <li><a href="index.html#servicios">Nutrición clínica</a></li>
@@ -233,11 +223,21 @@
         </div>
     </footer>
 
+    <!-- Botón flotante de WhatsApp -->
+    <a class="whatsapp-float" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener" aria-label="Agenda tu cita por WhatsApp" data-track="whatsapp-flotante">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>
+        <span class="whatsapp-float-label">Agenda tu cita</span>
+    </a>
+
 
     <!-- Configuración generada (js/env.js). Si no existe, se muestra un aviso amable. -->
     <script src="js/env.js"></script>
 
     <script src="js/navigation.js" defer></script>
+
+    <script src="js/footer.js" defer></script>
+
+    <script src="js/analytics.js" defer></script>
 
     <script type="module" src="js/content-loader.js"></script>
 

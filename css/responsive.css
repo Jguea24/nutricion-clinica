@@ -107,7 +107,8 @@
     .about { padding: 50px 0 58px; }
     .about-container { grid-template-columns: 1fr; gap: 34px; }
     .about-visual { width: min(100%, 470px); margin: 0 auto; padding-right: 12px; }
-    .about-photo-frame img { aspect-ratio: 1.12 / 1; object-position: center 34%; }
+    .about-photo-frame img { max-height: 78vh; }
+    .about-photo-frame figcaption { padding: 12px 52px 14px 16px; font-size: 13px; }
     .about-content h2 { max-width: 520px; font-size: clamp(32px, 8vw, 42px); }
     .about-intro { font-size: 15px; }
     .about-highlights { gap: 15px; margin: 22px 0 24px; }
@@ -172,19 +173,56 @@
     .footer-column + .footer-column { padding-left: 0; border-left: 0; }
     .footer-column:nth-child(even) { padding-left: 22px; border-left: 1px solid rgba(214, 233, 223, .25); }
 }
+/* Celular: pie compacto. Orden: marca → tarjeta de contacto → acordeón de Servicios. */
 @media (max-width: 600px) {
-    .footer-columns { grid-template-columns: 1fr; gap: 27px; padding-top: 34px; padding-bottom: 30px; }
-    .footer-column:nth-child(even) { padding-left: 0; border-left: 0; }
-    .footer-column h2 { margin-bottom: 12px; }
-    .footer-description { max-width: 380px; }
-    .footer-bottom-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 9px; padding-top: 16px; padding-bottom: 16px; }
-    .footer-whatsapp { width: 100%; max-width: 330px; }
+    .footer-columns { grid-template-columns: 1fr; gap: 0; padding-top: 30px; padding-bottom: 8px; }
+    .footer-column:nth-child(even), .footer-column + .footer-column { padding-left: 0; border-left: 0; }
+    .footer-brand { order: 1; padding-bottom: 22px; }
+    .footer-column.footer-contact { order: 2; margin-bottom: 14px; padding: 18px; border: 1px solid rgba(214, 233, 223, .18); border-radius: 20px; background: rgba(255, 255, 255, .06); }
+    .footer-collapsible { order: 3; border-top: 1px solid rgba(214, 233, 223, .2); border-bottom: 1px solid rgba(214, 233, 223, .2); }
+
+    .footer-brand-link strong { font-size: 21px; }
+    .footer-brand-link > span:last-child > span { font-size: 13px; }
+    .footer-description { max-width: none; margin-top: 12px; font-size: 14px; line-height: 1.6; }
+
+    .footer-contact h2 { margin-bottom: 14px; font-size: 16px; }
+    .footer-contact-list { gap: 14px; }
+    .footer-contact-list li { grid-template-columns: 22px minmax(0, 1fr); gap: 12px; }
+    .footer-contact-list li > svg { width: 21px; height: 21px; }
+    .footer-contact-list strong { font-size: 14px; }
+    .footer-contact-list li > span > span { font-size: 14px; line-height: 1.45; }
+    .footer-contact-link { display: inline-block; padding: 4px 0; }
+    .footer-whatsapp { width: 100%; max-width: none; min-height: 50px; margin-top: 18px; font-size: 15px; }
+    .footer-whatsapp svg { width: 21px; height: 21px; }
+
+    /* Acordeones */
+    .footer-collapsible h2 { margin: 0; font-size: 16px; }
+    .footer-toggle { display: flex; width: 100%; min-height: 54px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; border: 0; background: none; color: var(--white); font: inherit; font-weight: 750; letter-spacing: -.02em; text-align: left; cursor: pointer; }
+    .footer-toggle svg { width: 22px; height: 22px; flex: 0 0 auto; color: var(--accent-color); transition: transform .25s ease; }
+    .footer-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .footer-toggle:focus-visible { outline: 3px solid var(--accent-color); outline-offset: -3px; border-radius: 10px; }
+    .footer-collapsible .footer-link-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; padding: 0 4px 14px; }
+    .footer-collapsible .footer-link-list[hidden] { display: none; }
+    .footer-collapsible.is-open .footer-link-list { animation: footer-list-in .25s ease both; }
+    .footer-collapsible .footer-link-list a { display: flex; min-height: 44px; align-items: center; font-size: 15px; }
+    .footer-link-list a:hover, .footer-link-list a:focus-visible { transform: none; }
+
+    .footer-bottom { margin-top: 18px; }
+    .footer-bottom-inner { align-items: center; justify-content: center; padding-top: 18px; padding-bottom: 22px; text-align: center; }
+    .footer-bottom-inner > p { font-size: 12px; line-height: 1.5; }
+}
+@keyframes footer-list-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .footer-toggle svg { transition: none; }
+    .footer-collapsible.is-open .footer-link-list { animation: none; }
 }
 @media (max-width: 900px) {
     .hero-carousel-image-frame { height: 370px; min-height: 370px; }
 }
 @media (max-width: 680px) {
-    .hero-carousel-slide .hero-container { min-height: 0; }
+    .hero-carousel-slide .hero-container { min-height: 0; gap: 22px; padding-top: 18px; }
+    /* Solo teléfonos: primero la foto del carrusel y debajo el texto (en laptop sigue al lado). */
+    .hero-carousel-slide .hero-visual { order: -1; }
     .hero-carousel-image-frame { height: 300px; min-height: 0; border-radius: 22px 22px 60px 22px; }
     .hero-carousel-controls { right: 12px; bottom: 12px; gap: 7px; padding: 6px 8px; }
     .hero-carousel-arrow, .hero-carousel-toggle { width: 31px; height: 31px; }

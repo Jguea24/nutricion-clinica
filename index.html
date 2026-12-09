@@ -28,8 +28,8 @@
     <meta property="og:title" content="Nutricionista Lisseth Gutiérrez | Nutrición Clínica en Santo Domingo">
     <meta property="og:description" content="Nutricionista Lisseth Gutiérrez, magíster, en Santo Domingo. Planes de alimentación personalizados para diabetes, hipertensión, sobrepeso y salud digestiva.">
     <meta property="og:url" content="https://nutricion-clinica-d5770.web.app/">
-    <meta property="og:image" content="https://nutricion-clinica-d5770.web.app/assets/images/og-nutricion-clinica.png?v=2">
-    <meta property="og:image:secure_url" content="https://nutricion-clinica-d5770.web.app/assets/images/og-nutricion-clinica.png?v=2">
+    <meta property="og:image" content="https://nutricion-clinica-d5770.web.app/assets/images/og-nutricion-clinica.png?v=3">
+    <meta property="og:image:secure_url" content="https://nutricion-clinica-d5770.web.app/assets/images/og-nutricion-clinica.png?v=3">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -38,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Nutricionista Lisseth Gutiérrez | Nutrición Clínica en Santo Domingo">
     <meta name="twitter:description" content="Nutricionista Lisseth Gutiérrez, magíster, en Santo Domingo. Planes de alimentación personalizados para diabetes, hipertensión, sobrepeso y salud digestiva.">
-    <meta name="twitter:image" content="https://nutricion-clinica-d5770.web.app/assets/images/og-nutricion-clinica.png?v=2">
+    <meta name="twitter:image" content="https://nutricion-clinica-d5770.web.app/assets/images/og-nutricion-clinica.png?v=3">
 
     <!-- Datos estructurados para Google (negocio local + profesional) -->
     <script type="application/ld+json">
@@ -55,14 +55,19 @@
           ],
           "description": "Nutricionista Lisseth Gutiérrez, magíster, en Santo Domingo. Planes de alimentación personalizados para diabetes, hipertensión, sobrepeso y salud digestiva.",
           "url": "https://nutricion-clinica-d5770.web.app/",
-          "image": "https://nutricion-clinica-d5770.web.app/assets/images/nutricionista.webp",
+          "image": "https://nutricion-clinica-d5770.web.app/assets/images/sobre-mi.webp",
           "logo": "https://nutricion-clinica-d5770.web.app/assets/icons/favicon.svg",
           "telephone": "+593981254952",
           "priceRange": "$$",
+          "openingHoursSpecification": [
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "12:30" }
+          ],
           "medicalSpecialty": "DietNutrition",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Av. Tsafiqui",
+            "streetAddress": "Av. Tsáfiqui y Tulcán",
             "addressLocality": "Santo Domingo",
             "addressRegion": "Santo Domingo de los Tsáchilas",
             "addressCountry": "EC"
@@ -86,23 +91,31 @@
           "availableService": [
             {
               "@type": "MedicalTherapy",
+              "name": "Nutrición para enfermedades tiroideas"
+            },
+            {
+              "@type": "MedicalTherapy",
+              "name": "Nutrición para enfermedades gastrointestinales"
+            },
+            {
+              "@type": "MedicalTherapy",
+              "name": "Nutrición para enfermedades renales"
+            },
+            {
+              "@type": "MedicalTherapy",
+              "name": "Plan nutricional para obesidad"
+            },
+            {
+              "@type": "MedicalTherapy",
               "name": "Nutrición para diabetes"
             },
             {
               "@type": "MedicalTherapy",
+              "name": "Nutrición para colesterol alto"
+            },
+            {
+              "@type": "MedicalTherapy",
               "name": "Nutrición para hipertensión"
-            },
-            {
-              "@type": "MedicalTherapy",
-              "name": "Plan nutricional para sobrepeso y obesidad"
-            },
-            {
-              "@type": "MedicalTherapy",
-              "name": "Nutrición para hipotiroidismo"
-            },
-            {
-              "@type": "MedicalTherapy",
-              "name": "Nutrición para la salud digestiva"
             }
           ]
         },
@@ -113,7 +126,7 @@
           "alternateName": "Lisbeth Gutiérrez",
           "jobTitle": "Nutricionista",
           "description": "Licenciada en Nutrición y magíster. Nutricionista en Santo Domingo de los Tsáchilas, Ecuador.",
-          "image": "https://nutricion-clinica-d5770.web.app/assets/images/nutricionista.webp",
+          "image": "https://nutricion-clinica-d5770.web.app/assets/images/sobre-mi.webp",
           "url": "https://nutricion-clinica-d5770.web.app/#sobre-mi",
           "worksFor": {
             "@id": "https://nutricion-clinica-d5770.web.app/#consultorio"
@@ -132,11 +145,13 @@
           ],
           "knowsAbout": [
             "Nutrición clínica",
+            "Enfermedades tiroideas",
+            "Enfermedades gastrointestinales",
+            "Enfermedades renales",
+            "Obesidad",
             "Diabetes",
-            "Hipertensión",
-            "Sobrepeso y obesidad",
-            "Hipotiroidismo",
-            "Salud digestiva"
+            "Colesterol",
+            "Hipertensión"
           ]
         },
         {
@@ -164,6 +179,7 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/dynamic.css">
+    <link rel="stylesheet" href="css/marketing.css">
 
     <noscript><style>.preloader { display: none !important; } body.preloader-active { overflow: auto !important; }</style></noscript>
 
@@ -290,7 +306,7 @@
 
 
                 <!-- BOTÓN AGENDAR CONSULTA -->
-                <a href="#contacto" class="btn-appointment">
+                <a href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." class="btn-appointment" target="_blank" rel="noopener" data-track="whatsapp-encabezado">
 
                     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"></use></svg>
                     Agendar consulta
@@ -321,16 +337,16 @@
                     <article class="hero-carousel-slide is-active" data-carousel-slide role="group" aria-roledescription="diapositiva" aria-label="1 de 3" aria-hidden="false">
                         <div class="container hero-container">
                             <div class="hero-content">
-                                <p class="hero-eyebrow">Nutricionista en Santo Domingo <span aria-hidden="true"></span></p>
-                                <h1 class="hero-title" id="hero-title">Tu salud también <span>se nutre</span></h1>
-                                <p class="hero-description">Valoración, tratamiento y acompañamiento nutricional personalizado para prevenir, controlar y mejorar enfermedades crónicas.</p>
+                                <p class="hero-eyebrow">Lcda. Lisseth Gutiérrez · Magíster <span aria-hidden="true"></span></p>
+                                <h1 class="hero-title" id="hero-title">Nutricionista en <span>Santo Domingo</span></h1>
+                                <p class="hero-description">Planes de alimentación personalizados para diabetes, tiroides, colesterol, sobrepeso y enfermedades renales y digestivas.</p>
                                 <div class="hero-actions">
-                                    <a class="hero-button hero-button-primary" href="#contacto"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"></use></svg>Agendar consulta</a>
+                                    <a class="hero-button hero-button-primary" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener" data-track="whatsapp-portada"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"></use></svg>Agendar consulta</a>
                                     <a class="hero-button hero-button-secondary" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp para agendar una consulta"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>WhatsApp</a>
                                 </div>
-                                <ul class="hero-trust" aria-label="Beneficios de la atención"><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 4 32 9v9c0 8-5 14-12 18C13 32 8 26 8 18V9l12-5Z" stroke="currentColor" stroke-width="2.5"/><path d="m14 20 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Atención<br>personalizada</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M5 33h30M9 29V20h6v9m5 0V13h6v16m5 0V7h5v22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m8 15 9-6 6 2 10-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Respaldo<br>científico</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="12" r="5" stroke="currentColor" stroke-width="2.5"/><circle cx="8" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><path d="M10 34v-3c0-5 4-9 10-9s10 4 10 9v3H10ZM2 33v-2c0-4 2-7 6-8m30 10v-2c0-4-2-7-6-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seguimiento<br>continuo</span></li></ul>
+                                <ul class="hero-trust" aria-label="Beneficios de la atención"><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 4 32 9v9c0 8-5 14-12 18C13 32 8 26 8 18V9l12-5Z" stroke="currentColor" stroke-width="2.5"/><path d="m14 20 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Atención<br>personalizada</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M5 33h30M9 29V20h6v9m5 0V13h6v16m5 0V7h5v22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m8 15 9-6 6 2 10-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Licenciada y<br>Magíster</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="12" r="5" stroke="currentColor" stroke-width="2.5"/><circle cx="8" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><path d="M10 34v-3c0-5 4-9 10-9s10 4 10 9v3H10ZM2 33v-2c0-4 2-7 6-8m30 10v-2c0-4-2-7-6-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seguimiento<br>continuo</span></li></ul>
                             </div>
-                            <figure class="hero-visual"><div class="hero-carousel-image-frame"><img class="hero-carousel-image" src="assets/images/nutricionista.webp" srcset="assets/images/nutricionista-768.webp 768w, assets/images/nutricionista.webp 1536w" sizes="(max-width: 980px) 92vw, 50vw" width="1536" height="1024" alt="Nutricionista Lisseth Gutiérrez en su consultorio junto a alimentos saludables" loading="eager" fetchpriority="high" decoding="async">
+                            <figure class="hero-visual"><div class="hero-carousel-image-frame"><img class="hero-carousel-image" src="assets/images/portada-1.webp" width="1280" height="720" alt="Nutricionista Lisseth Gutiérrez en su consultorio junto a alimentos saludables" loading="eager" fetchpriority="high" decoding="async">
                                 <div class="hero-carousel-controls"><button class="hero-carousel-arrow" type="button" data-carousel-prev aria-label="Diapositiva anterior"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="hero-carousel-dots" role="group" aria-label="Elegir diapositiva"><button class="hero-carousel-dot is-active" type="button" data-carousel-go="0" aria-label="Mostrar diapositiva 1 de 3" aria-pressed="true"></button><button class="hero-carousel-dot" type="button" data-carousel-go="1" aria-label="Mostrar diapositiva 2 de 3" aria-pressed="false"></button><button class="hero-carousel-dot" type="button" data-carousel-go="2" aria-label="Mostrar diapositiva 3 de 3" aria-pressed="false"></button></div><button class="hero-carousel-toggle" type="button" data-carousel-toggle aria-label="Pausar carrusel" aria-pressed="false"><svg class="carousel-icon-pause" data-icon-pause aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg class="carousel-icon-play" data-icon-play aria-hidden="true" viewBox="0 0 24 24" fill="none" hidden><path d="m8 5 12 7-12 7V5Z" fill="currentColor"/></svg></button><button class="hero-carousel-arrow" type="button" data-carousel-next aria-label="Diapositiva siguiente"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
                             </div></figure>
                         </div>
@@ -338,8 +354,8 @@
 
                     <article class="hero-carousel-slide" data-carousel-slide role="group" aria-roledescription="diapositiva" aria-label="2 de 3" aria-hidden="true" inert>
                         <div class="container hero-container">
-                            <div class="hero-content"><p class="hero-eyebrow">Atención personalizada <span aria-hidden="true"></span></p><h2 class="hero-title">Un plan que <span>se adapta a ti</span></h2><p class="hero-description">Recomendaciones nutricionales pensadas según tus necesidades, preferencias y objetivos de salud.</p><div class="hero-actions"><a class="hero-button hero-button-primary" href="#contacto"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"></use></svg>Agendar consulta</a><a class="hero-button hero-button-secondary" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp para agendar una consulta"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>WhatsApp</a></div><ul class="hero-trust" aria-label="Beneficios de la atención"><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 4 32 9v9c0 8-5 14-12 18C13 32 8 26 8 18V9l12-5Z" stroke="currentColor" stroke-width="2.5"/><path d="m14 20 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Atención<br>personalizada</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M5 33h30M9 29V20h6v9m5 0V13h6v16m5 0V7h5v22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m8 15 9-6 6 2 10-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Respaldo<br>científico</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="12" r="5" stroke="currentColor" stroke-width="2.5"/><circle cx="8" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><path d="M10 34v-3c0-5 4-9 10-9s10 4 10 9v3H10ZM2 33v-2c0-4 2-7 6-8m30 10v-2c0-4-2-7-6-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seguimiento<br>continuo</span></li></ul></div>
-                            <figure class="hero-visual"><div class="hero-carousel-image-frame"><img class="hero-carousel-image" src="assets/images/blog-alimentacion-equilibrada.webp" srcset="assets/images/blog-alimentacion-equilibrada-768.webp 768w, assets/images/blog-alimentacion-equilibrada.webp 1536w" sizes="(max-width: 980px) 92vw, 50vw" width="1536" height="1024" alt="Plato saludable con vegetales, legumbres, cereales y alimentos naturales" loading="lazy" decoding="async">
+                            <div class="hero-content"><p class="hero-eyebrow">Atención personalizada <span aria-hidden="true"></span></p><h2 class="hero-title">Un plan que <span>se adapta a ti</span></h2><p class="hero-description">Recomendaciones nutricionales pensadas según tus necesidades, preferencias y objetivos de salud.</p><div class="hero-actions"><a class="hero-button hero-button-primary" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener" data-track="whatsapp-portada"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"></use></svg>Agendar consulta</a><a class="hero-button hero-button-secondary" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp para agendar una consulta"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>WhatsApp</a></div><ul class="hero-trust" aria-label="Beneficios de la atención"><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 4 32 9v9c0 8-5 14-12 18C13 32 8 26 8 18V9l12-5Z" stroke="currentColor" stroke-width="2.5"/><path d="m14 20 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Atención<br>personalizada</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M5 33h30M9 29V20h6v9m5 0V13h6v16m5 0V7h5v22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m8 15 9-6 6 2 10-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Licenciada y<br>Magíster</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="12" r="5" stroke="currentColor" stroke-width="2.5"/><circle cx="8" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><path d="M10 34v-3c0-5 4-9 10-9s10 4 10 9v3H10ZM2 33v-2c0-4 2-7 6-8m30 10v-2c0-4-2-7-6-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seguimiento<br>continuo</span></li></ul></div>
+                            <figure class="hero-visual"><div class="hero-carousel-image-frame"><img class="hero-carousel-image" src="assets/images/portada-2.webp" width="1280" height="960" alt="Plato saludable con vegetales, legumbres, cereales y alimentos naturales" loading="lazy" decoding="async">
                                 <div class="hero-carousel-controls"><button class="hero-carousel-arrow" type="button" data-carousel-prev aria-label="Diapositiva anterior"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="hero-carousel-dots" role="group" aria-label="Elegir diapositiva"><button class="hero-carousel-dot" type="button" data-carousel-go="0" aria-label="Mostrar diapositiva 1 de 3" aria-pressed="false"></button><button class="hero-carousel-dot is-active" type="button" data-carousel-go="1" aria-label="Mostrar diapositiva 2 de 3" aria-pressed="true"></button><button class="hero-carousel-dot" type="button" data-carousel-go="2" aria-label="Mostrar diapositiva 3 de 3" aria-pressed="false"></button></div><button class="hero-carousel-toggle" type="button" data-carousel-toggle aria-label="Pausar carrusel" aria-pressed="false"><svg class="carousel-icon-pause" data-icon-pause aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg class="carousel-icon-play" data-icon-play aria-hidden="true" viewBox="0 0 24 24" fill="none" hidden><path d="m8 5 12 7-12 7V5Z" fill="currentColor"/></svg></button><button class="hero-carousel-arrow" type="button" data-carousel-next aria-label="Diapositiva siguiente"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
                             </div></figure>
                         </div>
@@ -347,8 +363,8 @@
 
                     <article class="hero-carousel-slide" data-carousel-slide role="group" aria-roledescription="diapositiva" aria-label="3 de 3" aria-hidden="true" inert>
                         <div class="container hero-container">
-                            <div class="hero-content"><p class="hero-eyebrow">Acompañamiento continuo <span aria-hidden="true"></span></p><h2 class="hero-title">Un proceso para cuidar <span>tu bienestar</span></h2><p class="hero-description">Valoramos tus necesidades, diseñamos recomendaciones y damos seguimiento a tu evolución.</p><div class="hero-actions"><a class="hero-button hero-button-primary" href="#contacto"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"></use></svg>Agendar consulta</a><a class="hero-button hero-button-secondary" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp para agendar una consulta"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>WhatsApp</a></div><ul class="hero-trust" aria-label="Beneficios de la atención"><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 4 32 9v9c0 8-5 14-12 18C13 32 8 26 8 18V9l12-5Z" stroke="currentColor" stroke-width="2.5"/><path d="m14 20 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Atención<br>personalizada</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M5 33h30M9 29V20h6v9m5 0V13h6v16m5 0V7h5v22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m8 15 9-6 6 2 10-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Respaldo<br>científico</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="12" r="5" stroke="currentColor" stroke-width="2.5"/><circle cx="8" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><path d="M10 34v-3c0-5 4-9 10-9s10 4 10 9v3H10ZM2 33v-2c0-4 2-7 6-8m30 10v-2c0-4-2-7-6-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seguimiento<br>continuo</span></li></ul></div>
-                            <figure class="hero-visual"><div class="hero-carousel-image-frame"><img class="hero-carousel-image" src="assets/images/blog-habitos-saludables.webp" srcset="assets/images/blog-habitos-saludables-768.webp 768w, assets/images/blog-habitos-saludables.webp 1536w" sizes="(max-width: 980px) 92vw, 50vw" width="1536" height="1024" alt="Desayuno con avena, frutas frescas y cereales" loading="lazy" decoding="async">
+                            <div class="hero-content"><p class="hero-eyebrow">Acompañamiento continuo <span aria-hidden="true"></span></p><h2 class="hero-title">Un proceso para cuidar <span>tu bienestar</span></h2><p class="hero-description">Valoramos tus necesidades, diseñamos recomendaciones y damos seguimiento a tu evolución.</p><div class="hero-actions"><a class="hero-button hero-button-primary" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener" data-track="whatsapp-portada"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"></use></svg>Agendar consulta</a><a class="hero-button hero-button-secondary" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp para agendar una consulta"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>WhatsApp</a></div><ul class="hero-trust" aria-label="Beneficios de la atención"><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 4 32 9v9c0 8-5 14-12 18C13 32 8 26 8 18V9l12-5Z" stroke="currentColor" stroke-width="2.5"/><path d="m14 20 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Atención<br>personalizada</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M5 33h30M9 29V20h6v9m5 0V13h6v16m5 0V7h5v22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m8 15 9-6 6 2 10-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Licenciada y<br>Magíster</span></li><li><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="12" r="5" stroke="currentColor" stroke-width="2.5"/><circle cx="8" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="17" r="3.5" stroke="currentColor" stroke-width="2.5"/><path d="M10 34v-3c0-5 4-9 10-9s10 4 10 9v3H10ZM2 33v-2c0-4 2-7 6-8m30 10v-2c0-4-2-7-6-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seguimiento<br>continuo</span></li></ul></div>
+                            <figure class="hero-visual"><div class="hero-carousel-image-frame"><img class="hero-carousel-image" src="assets/images/portada-3.webp" width="1000" height="1000" alt="Desayuno con avena, frutas frescas y cereales" loading="lazy" decoding="async">
                                 <div class="hero-carousel-controls"><button class="hero-carousel-arrow" type="button" data-carousel-prev aria-label="Diapositiva anterior"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="hero-carousel-dots" role="group" aria-label="Elegir diapositiva"><button class="hero-carousel-dot" type="button" data-carousel-go="0" aria-label="Mostrar diapositiva 1 de 3" aria-pressed="false"></button><button class="hero-carousel-dot" type="button" data-carousel-go="1" aria-label="Mostrar diapositiva 2 de 3" aria-pressed="false"></button><button class="hero-carousel-dot is-active" type="button" data-carousel-go="2" aria-label="Mostrar diapositiva 3 de 3" aria-pressed="true"></button></div><button class="hero-carousel-toggle" type="button" data-carousel-toggle aria-label="Pausar carrusel" aria-pressed="false"><svg class="carousel-icon-pause" data-icon-pause aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg class="carousel-icon-play" data-icon-play aria-hidden="true" viewBox="0 0 24 24" fill="none" hidden><path d="m8 5 12 7-12 7V5Z" fill="currentColor"/></svg></button><button class="hero-carousel-arrow" type="button" data-carousel-next aria-label="Diapositiva siguiente"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
                             </div></figure>
                         </div>
@@ -420,8 +436,8 @@
                 <div class="about-visual">
                     <div class="about-photo-backdrop" aria-hidden="true"></div>
                     <figure class="about-photo-frame">
-                        <img src="assets/images/nutricionista.webp" srcset="assets/images/nutricionista-768.webp 768w, assets/images/nutricionista.webp 1536w" sizes="(max-width: 980px) 92vw, 50vw" width="1536" height="1024" alt="Nutricionista en su consultorio, junto a alimentos saludables" loading="lazy" decoding="async">
-                        <figcaption>Nutrición clínica cercana y basada en evidencia</figcaption>
+                        <img src="assets/images/sobre-mi.webp" width="900" height="1600" alt="Lisseth Gutiérrez, nutricionista, sonriente en su consultorio junto a frutas frescas" loading="lazy" decoding="async">
+                        <figcaption>Lcda. Lisseth Gutiérrez, MSc. · Nutrición clínica basada en evidencia</figcaption>
                     </figure>
                     <span class="about-leaf about-leaf-one" aria-hidden="true"></span>
                     <span class="about-leaf about-leaf-two" aria-hidden="true"></span>
@@ -447,7 +463,7 @@
                         </li>
                     </ul>
 
-                    <a class="about-appointment" href="#contacto">Agendar una consulta<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a class="about-appointment" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener" data-track="whatsapp-sobre-mi">Agendar una consulta<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </div>
             </div>
         </section>
@@ -456,6 +472,34 @@
         <!-- =================================
              SECCIÓN 04: METODOLOGÍA
         ================================== -->
+
+        <!-- =================================
+             RESEÑAS (se llenan desde el panel: Reseñas)
+        ================================== -->
+        <section class="reviews" id="resenas" aria-labelledby="reviews-title" data-reviews>
+            <div class="container">
+                <div class="section-heading reviews-heading">
+                    <p class="reviews-eyebrow">Opiniones de pacientes</p>
+                    <h2 id="reviews-title">Lo que dicen mis pacientes</h2>
+                    <p>Personas reales que confiaron el cuidado de su salud a la Lcda. Lisseth Gutiérrez.</p>
+                </div>
+
+                <div class="reviews-summary" data-reviews-summary hidden>
+                    <span class="reviews-stars" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" fill="currentColor"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" fill="currentColor"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" fill="currentColor"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" fill="currentColor"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" fill="currentColor"/></svg></span>
+                    <p><strong data-reviews-rating></strong> <span data-reviews-count></span></p>
+                </div>
+
+                <ul class="reviews-list" data-reviews-list></ul>
+
+                <div class="reviews-cta">
+                    <p>¿Ya fuiste paciente? Tu opinión ayuda a otras personas a dar el primer paso.</p>
+                    <div class="reviews-cta-actions">
+                        <a class="reviews-button reviews-button-primary" data-reviews-write href="https://share.google/bV1ccPv2X1FFZ8rr1" target="_blank" rel="noopener" data-track="resena-escribir"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" fill="currentColor"/></svg>Dejar mi reseña en Google</a>
+                        <a class="reviews-button reviews-button-secondary" data-reviews-google href="https://share.google/bV1ccPv2X1FFZ8rr1" target="_blank" rel="noopener" data-track="resena-ver">Ver reseñas en Google<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <section class="methodology" id="metodologia" aria-labelledby="methodology-title">
             <div class="container methodology-container">
@@ -503,7 +547,7 @@
                         <h3 id="methodology-cta-title">Comienza hoy a cuidar tu salud</h3>
                         <p>Agenda tu consulta y recibe una atención nutricional adaptada a tus necesidades.</p>
                     </div>
-                    <a href="#contacto" class="methodology-cta-button">Agendar consulta<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." class="methodology-cta-button" target="_blank" rel="noopener" data-track="whatsapp-metodologia">Agendar consulta<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </aside>
             </div>
         </section>
@@ -570,7 +614,7 @@
 
                 <aside class="blog-cta" aria-label="Consulta nutricional">
                     <p>¿Tienes dudas sobre tu alimentación?</p>
-                    <a href="#contacto" class="blog-all-link">Agenda tu consulta<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." class="blog-all-link" target="_blank" rel="noopener" data-track="whatsapp-blog">Agenda tu consulta<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </aside>
             </div>
         </section>
@@ -578,6 +622,45 @@
         <!-- =================================
              SECCIÓN 06: UBICACIÓN
         ================================== -->
+
+        <!-- =================================
+             PREGUNTAS FRECUENTES (editables desde el panel)
+        ================================== -->
+        <section class="faq" id="preguntas" aria-labelledby="faq-title" data-faq>
+            <div class="container faq-container">
+                <div class="section-heading faq-heading">
+                    <p class="faq-eyebrow">Preguntas frecuentes</p>
+                    <h2 id="faq-title">Resolvemos tus dudas</h2>
+                    <p>Lo que más me preguntan antes de la primera consulta.</p>
+                </div>
+                <div class="faq-list" data-faq-list>
+                    <details class="faq-item">
+                        <summary>¿Cómo agendo mi cita?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                        <p>Escríbeme por WhatsApp al 098 125 4952 y coordinamos el día y la hora que mejor te convengan.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Dónde queda el consultorio?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                        <p>En la Av. Tsáfiqui y Tulcán, en Santo Domingo de los Tsáchilas. Más abajo, en «Ubicación», tienes el mapa y el botón «Cómo llegar».</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Qué enfermedades tratas?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                        <p>Enfermedades tiroideas, gastrointestinales y renales, obesidad, diabetes, colesterol alto e hipertensión, con un plan de alimentación adaptado a cada caso.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Cómo es la primera consulta?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                        <p>Conversamos sobre tu historia clínica, tus hábitos y tus objetivos. Con esa información diseño un plan de alimentación personalizado y luego hacemos seguimiento para ajustarlo a tu evolución.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Qué debo llevar a la consulta?<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                        <p>Si tienes exámenes de laboratorio recientes o indicaciones de tu médico, tráelos: ayudan a ajustar mejor tu plan.</p>
+                    </details>
+                </div>
+                <div class="faq-cta">
+                    <p>¿Tienes otra pregunta?</p>
+                    <a class="faq-cta-button" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener" data-track="whatsapp-preguntas"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>Pregúntame por WhatsApp</a>
+                </div>
+            </div>
+        </section>
 
         <section class="location" id="ubicacion" aria-labelledby="location-title" data-location>
             <div class="container location-container">
@@ -594,8 +677,8 @@
                     <div class="location-info">
                         <span class="location-pin" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
                         <h3>Consultorio de la Nutricionista Lisseth Gutiérrez</h3>
-                        <p class="location-address" data-location-address>Av. Tsafiqui, Santo Domingo de los Tsáchilas</p>
-                        <p class="location-hours" data-location-hours hidden></p>
+                        <p class="location-address" data-location-address>Av. Tsáfiqui y Tulcán, Santo Domingo de los Tsáchilas</p>
+                        <p class="location-hours" data-location-hours>Horario: Lunes a viernes: 8:00 a. m. – 5:00 p. m. · Sábado: 9:00 a. m. – 2:00 p. m. · Domingo: 10:00 a. m. – 12:30 p. m.</p>
                         <p class="location-note">Toca «Cómo llegar» para abrir la ruta en Google Maps desde tu ubicación.</p>
                         <div class="location-actions">
                             <a class="location-button location-button-primary" data-location-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=Nutricionista%20Lisseth%20Guti%C3%A9rrez%2C%20Av.%20Tsafiqui%2C%20Santo%20Domingo%2C%20Ecuador" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>Cómo llegar</a>
@@ -625,20 +708,8 @@
                     <p class="footer-description">Cuidar tu alimentación es invertir en tu salud. Atención nutricional personalizada basada en evidencia científica.</p>
                 </section>
 
-                <nav class="footer-column" aria-labelledby="footer-nav-title">
-                    <h2 id="footer-nav-title">Navegación</h2>
-                    <ul class="footer-link-list">
-                        <li><a href="#inicio">Inicio</a></li>
-                        <li><a href="#servicios">Servicios</a></li>
-                        <li><a href="#sobre-mi">Sobre mí</a></li>
-                        <li><a href="#metodologia">Metodología</a></li>
-                        <li><a href="#blog">Blog</a></li>
-                        <li data-location-link><a href="#ubicacion">Ubicación</a></li>
-                        <li><a href="#contacto">Contacto</a></li>
-                    </ul>
-                </nav>
 
-                <nav class="footer-column" aria-labelledby="footer-services-title">
+                <nav class="footer-column footer-collapsible" aria-labelledby="footer-services-title">
                     <h2 id="footer-services-title">Servicios</h2>
                     <ul class="footer-link-list">
                         <li><a href="#servicios">Nutrición clínica</a></li>
@@ -669,6 +740,12 @@
         </div>
     </footer>
 
+    <!-- Botón flotante de WhatsApp (siempre a mano para agendar) -->
+    <a class="whatsapp-float" href="https://wa.me/593981254952?text=%C2%A1Hola!%20Buen%20d%C3%ADa.%20%0A%0AMe%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20y%20agendar%20una%20cita%20de%20nutrici%C3%B3n%20cl%C3%ADnica.%0A%0AQuisiera%20conocer%20la%20disponibilidad%20de%20horarios%20y%20los%20detalles%20de%20la%20consulta%20para%20recibir%20una%20atenci%C3%B3n%20nutricional%20personalizada.%0A%0AMuchas%20gracias.%20Quedo%20atento%2Fa%20a%20su%20respuesta." target="_blank" rel="noopener" aria-label="Agenda tu cita por WhatsApp" data-track="whatsapp-flotante">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#whatsapp"></use></svg>
+        <span class="whatsapp-float-label">Agenda tu cita</span>
+    </a>
+
 
     <!-- =================================
          JAVASCRIPT
@@ -678,6 +755,10 @@
     <script src="js/env.js"></script>
 
     <script src="js/navigation.js" defer></script>
+
+    <script src="js/footer.js" defer></script>
+
+    <script src="js/analytics.js" defer></script>
 
     <script src="js/animations.js" defer></script>
 

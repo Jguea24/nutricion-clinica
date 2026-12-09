@@ -1,0 +1,102 @@
+/* =================================
+   MARKETING: reseñas, preguntas frecuentes y botón flotante de WhatsApp
+   Naranja de la marca (volante y logo) como acento: estrellas y detalles.
+================================== */
+:root {
+    --brand-orange: #F29F1D;
+    --brand-orange-soft: #FFF3E0;
+    --whatsapp-green: #1FAE67;
+}
+
+/* Encabezado común de las secciones nuevas */
+.reviews-heading, .faq-heading { max-width: 720px; margin: 0 auto 30px; text-align: center; }
+.reviews-eyebrow, .faq-eyebrow { margin-bottom: 10px; color: var(--primary-color); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.reviews-heading h2, .faq-heading h2 { color: var(--text-color); font-size: clamp(30px, 4vw, 42px); font-weight: 800; line-height: 1.12; letter-spacing: -.045em; }
+.reviews-heading > p:last-child, .faq-heading > p:last-child { margin-top: 12px; color: var(--muted-color); font-size: 15px; line-height: 1.6; }
+
+/* ---------- Reseñas ---------- */
+.reviews { padding: clamp(54px, 7vw, 84px) 0; background: linear-gradient(180deg, var(--background-color), #fff); }
+.reviews-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; width: fit-content; margin: -6px auto 30px; padding: 10px 20px; border: 1px solid #F6DDB4; border-radius: 999px; background: var(--brand-orange-soft); color: var(--text-color); font-size: 15px; }
+.reviews-summary strong { font-size: 18px; font-weight: 800; }
+.reviews-stars { display: inline-flex; gap: 2px; color: var(--brand-orange); }
+.reviews-stars svg { width: 20px; height: 20px; }
+
+.reviews-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 0; list-style: none; }
+.reviews-list:empty { display: none; }
+.review-card { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 24px; border: 1px solid #E4EEE8; border-radius: 22px; background: #fff; box-shadow: 0 14px 34px rgba(23, 43, 53, .07); }
+.review-card .reviews-stars svg { width: 18px; height: 18px; }
+.review-text { flex: 1; color: var(--text-color); font-size: 15px; line-height: 1.65; white-space: pre-line; }
+.review-text::before { content: "“"; display: block; height: 26px; color: var(--accent-color); font-family: Georgia, "Times New Roman", serif; font-size: 54px; font-weight: 700; line-height: 1; }
+.review-author { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #EEF3F0; }
+.review-avatar { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--secondary-color); color: #fff; font-size: 16px; font-weight: 800; }
+.review-author strong { display: block; color: var(--text-color); font-size: 15px; }
+.review-author span { color: var(--muted-color); font-size: 13px; }
+.review-author .review-avatar { color: #fff; font-size: 16px; }
+
+.reviews-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 34px; padding: 24px 28px; border-radius: 22px; background: var(--secondary-color); color: #fff; }
+.reviews-cta > p { max-width: 460px; font-size: 17px; font-weight: 650; line-height: 1.45; }
+.reviews-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.reviews-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 750; transition: transform .2s ease, background .2s ease, color .2s ease; }
+.reviews-button svg { width: 19px; height: 19px; flex: 0 0 auto; }
+.reviews-button-primary { background: var(--brand-orange); color: #1E1405; }
+.reviews-button-primary:hover { background: #F7B347; transform: translateY(-2px); }
+.reviews-button-secondary { border: 1.5px solid rgba(255, 255, 255, .55); color: #fff; }
+.reviews-button-secondary:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
+.reviews-button:focus-visible, .faq-cta-button:focus-visible, .whatsapp-float:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq { padding: clamp(54px, 7vw, 84px) 0; background: #fff; }
+.faq-container { max-width: 860px; }
+.faq-list { display: grid; gap: 12px; }
+.faq-item { border: 1px solid #E1ECE6; border-radius: 18px; background: var(--background-color); transition: border-color .2s ease, background .2s ease, box-shadow .2s ease; }
+.faq-item[open] { border-color: rgba(7, 133, 104, .35); background: #fff; box-shadow: 0 12px 28px rgba(23, 43, 53, .07); }
+.faq-item summary { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px; color: var(--text-color); font-size: 16.5px; font-weight: 750; line-height: 1.35; cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary svg { width: 22px; height: 22px; flex: 0 0 auto; color: var(--primary-color); transition: transform .25s ease; }
+.faq-item[open] summary svg { transform: rotate(180deg); }
+.faq-item summary:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 2px; border-radius: 18px; }
+.faq-item p { padding: 0 22px 20px; color: #3E5159; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+.faq-item[open] p { animation: faq-in .25s ease both; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.faq-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; margin-top: 28px; text-align: center; }
+.faq-cta > p { color: var(--text-color); font-size: 16px; font-weight: 650; }
+.faq-cta-button { display: inline-flex; min-height: 48px; align-items: center; gap: 9px; padding: 0 22px; border-radius: 999px; background: var(--whatsapp-green); color: #fff; font-size: 15px; font-weight: 750; box-shadow: 0 10px 22px rgba(31, 174, 103, .25); transition: transform .2s ease, background .2s ease; }
+.faq-cta-button:hover { background: #18985A; transform: translateY(-2px); }
+.faq-cta-button svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* ---------- Botón flotante de WhatsApp ---------- */
+.whatsapp-float { position: fixed; z-index: 900; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); display: inline-flex; min-height: 58px; align-items: center; gap: 10px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--whatsapp-green); color: #fff; font-size: 15px; font-weight: 750; box-shadow: 0 14px 30px rgba(7, 84, 71, .32); animation: whatsapp-float-in .5s 1.2s ease-out both; transition: transform .2s ease, background .2s ease; }
+.whatsapp-float:hover { background: #18985A; transform: translateY(-3px); }
+.whatsapp-float svg { width: 28px; height: 28px; fill: currentColor; }
+@keyframes whatsapp-float-in { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
+/* Oculto mientras se muestra la pantalla de carga */
+.preloader-active .whatsapp-float { visibility: hidden; }
+
+@media (max-width: 980px) {
+    .reviews-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+    /* Reseñas: carrusel deslizable con el dedo */
+    .reviews-list { display: flex; gap: 14px; margin: 0 -4vw; padding: 4px 4vw 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .reviews-list::-webkit-scrollbar { display: none; }
+    .reviews-list > li { flex: 0 0 84%; min-width: 0; scroll-snap-align: center; }
+    .review-card { padding: 20px; }
+    .reviews-cta { padding: 22px 20px; text-align: left; }
+    .reviews-cta-actions, .reviews-button { width: 100%; }
+    .faq-item summary { padding: 14px 18px; font-size: 16px; }
+    .faq-item p { padding: 0 18px 18px; }
+    .faq-cta-button { width: 100%; justify-content: center; }
+    /* En el celular: botón redondo, sin texto */
+    .whatsapp-float { width: 60px; height: 60px; min-height: 0; justify-content: center; padding: 0; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
+    .whatsapp-float-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .whatsapp-float svg { width: 32px; height: 32px; }
+    .footer-bottom-inner { padding-bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-float, .faq-item[open] p { animation: none; }
+    .whatsapp-float:hover, .reviews-button-primary:hover, .faq-cta-button:hover { transform: none; }
+    .faq-item summary svg { transition: none; }
+}
+@media print {
+    .whatsapp-float { display: none; }
+}

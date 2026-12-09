@@ -4,6 +4,7 @@ import { createListEditor } from './list-editor.js';
 import { createSettingsEditor } from './settings-editor.js';
 import * as data from './data.js';
 import { createAdminsSection, createAccountSection } from './users-section.js';
+import { createFlyerUpdateCard } from './flyer-update.js';
 
 const HEADING_FIELDS = [
     { name: 'eyebrow', label: 'Antetítulo', help: 'Texto pequeño sobre el título.', maxLength: 80 },
@@ -24,7 +25,9 @@ const COLLECTION_LABELS = {
     heroSlides: 'Diapositivas de portada',
     services: 'Servicios',
     methodologySteps: 'Pasos de metodología',
-    blogPosts: 'Artículos del blog'
+    blogPosts: 'Artículos del blog',
+    testimonials: 'Reseñas',
+    faqs: 'Preguntas frecuentes'
 };
 
 // ---------------- Inicio: resumen + contenido inicial ----------------
@@ -83,6 +86,7 @@ function createDashboard(goTo) {
     );
 
     return [
+        createFlyerUpdateCard(),
         {
             element: el('section', { class: 'card', 'aria-labelledby': 'dash-summary' },
                 el('header', { class: 'card-header' }, el('h2', { class: 'card-title', id: 'dash-summary', text: 'Resumen' })),
@@ -239,6 +243,67 @@ export const SECTIONS = [
         ]
     },
     {
+        id: 'resenas', label: 'Reseñas', title: 'Reseñas de pacientes',
+        intro: 'Copia aquí las reseñas reales de Google Maps. Son la prueba de confianza que más convence a un paciente nuevo.',
+        build: () => [
+            createSettingsEditor({
+                key: 'reviews', title: 'Encabezado y calificación de Google',
+                notes: ['La calificación y el número de reseñas se muestran como «4,9 ★ · 27 reseñas en Google». Déjalos vacíos si aún no tienes reseñas.'],
+                defaults: {
+                    eyebrow: 'Opiniones de pacientes', title: 'Lo que dicen mis pacientes',
+                    subtitle: 'Personas reales que confiaron el cuidado de su salud a la Lcda. Lisseth Gutiérrez.',
+                    rating: '', count: '', googleUrl: 'https://share.google/bV1ccPv2X1FFZ8rr1', writeReviewUrl: 'https://share.google/bV1ccPv2X1FFZ8rr1'
+                },
+                fields: [
+                    { name: 'eyebrow', label: 'Antetítulo', maxLength: 60 },
+                    { name: 'title', label: 'Título', required: true, maxLength: 120 },
+                    { name: 'subtitle', label: 'Subtítulo', type: 'textarea', rows: 2, maxLength: 240 },
+                    { name: 'rating', label: 'Calificación en Google (ej. 4,9)', maxLength: 3, inputMode: 'decimal', pattern: '[1-5]([.,][0-9])?', patternHelp: 'Escribe un número del 1 al 5, por ejemplo 4,9.' },
+                    { name: 'count', label: 'Número de reseñas en Google', maxLength: 5, inputMode: 'numeric', pattern: '[0-9]{1,5}', patternHelp: 'Solo números.' },
+                    { name: 'googleUrl', label: 'Enlace «Ver reseñas en Google»', type: 'url', maxLength: 500, wide: true, help: 'El enlace de la ficha en Google Maps (botón Compartir).' },
+                    { name: 'writeReviewUrl', label: 'Enlace «Dejar mi reseña»', type: 'url', maxLength: 500, wide: true, help: 'En tu Perfil de Empresa de Google: «Pedir reseñas» te da un enlace directo para escribir la reseña. Compártelo también por WhatsApp con tus pacientes.' }
+                ]
+            }),
+            createListEditor({
+                collection: 'testimonials', title: 'Reseñas', singular: 'reseña', feminine: true, toggle: toggleActive,
+                notes: ['Copia el texto tal como lo escribió el paciente en Google, sin cambiarlo. Usa solo el nombre que aparece en Google (o nombre e inicial).'],
+                itemTitle: t => t.name,
+                itemMeta: t => `${'★'.repeat(Math.min(5, Math.max(1, parseInt(t.rating, 10) || 5)))}${t.date ? ' · ' + t.date : ''}`,
+                defaults: { isActive: true, rating: '5' },
+                fields: [
+                    { name: 'name', label: 'Nombre del paciente', required: true, maxLength: 60, help: 'Como aparece en Google, por ejemplo «María P.».' },
+                    { name: 'rating', label: 'Estrellas (1 a 5)', required: true, maxLength: 1, inputMode: 'numeric', pattern: '[1-5]', patternHelp: 'Escribe un número del 1 al 5.' },
+                    { name: 'date', label: 'Fecha (opcional)', maxLength: 40, placeholder: 'Ej. hace 2 meses' },
+                    { name: 'text', label: 'Reseña', type: 'textarea', rows: 5, required: true, maxLength: 1200 },
+                    { name: 'isActive', label: 'Visible en el sitio', type: 'checkbox' }
+                ]
+            })
+        ]
+    },
+    {
+        id: 'preguntas', label: 'Preguntas frecuentes', title: 'Preguntas frecuentes',
+        intro: 'Responde aquí las dudas que te hacen antes de agendar: precio, duración, si atiendes en línea, horarios…',
+        build: () => [
+            createSettingsEditor({
+                key: 'faqHeading', title: 'Encabezado',
+                defaults: { eyebrow: 'Preguntas frecuentes', title: 'Resolvemos tus dudas', subtitle: 'Lo que más me preguntan antes de la primera consulta.' },
+                fields: HEADING_FIELDS
+            }),
+            createListEditor({
+                collection: 'faqs', title: 'Preguntas', singular: 'pregunta', feminine: true, toggle: toggleActive,
+                notes: ['Si la lista está vacía, la página muestra las preguntas originales. En Inicio puedes cargarlas aquí con «Aplicar actualizaciones».'],
+                itemTitle: f => f.question,
+                itemMeta: f => (f.answer || '').slice(0, 90),
+                defaults: { isActive: true },
+                fields: [
+                    { name: 'question', label: 'Pregunta', required: true, maxLength: 160, wide: true },
+                    { name: 'answer', label: 'Respuesta', type: 'textarea', rows: 4, required: true, maxLength: 1200 },
+                    { name: 'isActive', label: 'Visible en el sitio', type: 'checkbox' }
+                ]
+            })
+        ]
+    },
+    {
         id: 'contacto', label: 'Contacto y redes', title: 'Contacto y redes',
         intro: 'Marca, datos de la nutricionista, contacto y redes sociales. Los campos vacíos no se muestran en el sitio.',
         build: () => [
@@ -261,6 +326,8 @@ export const SECTIONS = [
             }),
             createSettingsEditor({
                 key: 'contact', title: 'Contacto',
+                // Número local de Ecuador (09…) → formato internacional (5939…) para que funcione wa.me
+                normalize: value => Object.assign({}, value, { whatsapp: /^0\d{9}$/.test(String(value.whatsapp || '')) ? `593${String(value.whatsapp).slice(1)}` : value.whatsapp }),
                 defaults: { whatsapp: '', whatsappMessage: '', email: '', address: '', hours: '', mapsQuery: 'Nutricionista Lisseth Gutiérrez, Av. Tsafiqui, Santo Domingo, Ecuador', mapsCoords: '-0.261062,-79.169563' },
                 fields: [
                     { name: 'whatsapp', label: 'WhatsApp', type: 'tel', inputMode: 'numeric', pattern: '[0-9]{8,15}', patternHelp: 'Escribe solo números con código de país, sin + ni espacios (ej. 593981254952).', help: 'Solo números con código de país (ej. 593981254952).', maxLength: 15 },

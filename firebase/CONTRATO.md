@@ -14,6 +14,7 @@ el panel admin y la página pública. Si algo no está aquí, no se inventa: se 
 | `FIREBASE_MESSAGING_SENDER_ID` | `1234567890` (opcional) |
 | `FIREBASE_APP_ID` | `1:1234567890:web:abc123` |
 | `FIREBASE_STORAGE_ENABLED` | `false` (por defecto) o `true` — subir fotos a Cloud Storage requiere el plan Blaze |
+| `GA_MEASUREMENT_ID` | `G-ABC123XYZ` (opcional) — Google Analytics 4; vacío = sin medición |
 
 La configuración web de Firebase es pública por diseño; la seguridad la dan las **reglas**
 (`firebase/firestore.rules`, `firebase/storage.rules`). Nunca se usa una cuenta de servicio
@@ -65,6 +66,17 @@ Se crea a mano en la consola de Firebase. Nadie lo escribe desde el navegador.
 - `methodologyHeading` → `{ eyebrow, title, subtitle, ctaTitle, ctaText }`
 - `blogHeading` → `{ eyebrow, title, subtitle }`
 
+- `reviews` → `{ eyebrow, title, subtitle, rating: "4,9", count: "27", googleUrl, writeReviewUrl }` (calificación vacía = no se muestra el resumen; enlaces https a la ficha de Google)
+- `faqHeading` → `{ eyebrow, title, subtitle }`
+
+### `testimonials/{autoId}` — reseñas reales copiadas de Google
+`position`, `name`, `rating` ("1"–"5"), `date` (texto libre, ej. "hace 2 meses"), `text`, `isActive`.
+Lista vacía = la sección muestra solo los botones «Dejar mi reseña» / «Ver reseñas en Google».
+Nunca se inventan reseñas: solo texto real de pacientes.
+
+### `faqs/{autoId}` — preguntas frecuentes
+`position`, `question`, `answer` (texto plano), `isActive`. Lista vacía = se muestran las del HTML.
+
 ### `heroSlides/{autoId}`
 `position` (number), `eyebrow`, `title` (parte normal), `titleHighlight` (parte verde, va en `<span>`
 después de un espacio), `description`, `imageUrl`, `imagePath`, `imageAlt` (strings), `isActive` (bool).
@@ -93,7 +105,7 @@ línea en blanco; **nunca** se inserta como HTML), `category`, `imageUrl`, `imag
 ## 4. Reglas de seguridad
 
 - Función `isAdmin()`: `request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid))`.
-- `settings`, `heroSlides`, `services`, `methodologySteps`: lectura pública; escritura solo `isAdmin()`.
+- `settings`, `heroSlides`, `services`, `methodologySteps`, `testimonials`, `faqs`: lectura pública; escritura solo `isAdmin()`.
 - `blogPosts`: lectura si `resource.data.published == true` o `isAdmin()`; escritura solo `isAdmin()`.
 - `admins/{uid}`: lectura solo si `request.auth.uid == uid`; escritura nunca.
 - Todo lo demás: denegado.

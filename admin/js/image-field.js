@@ -12,7 +12,10 @@ let counter = 0;
 
 // Fotos que ya forman parte del sitio. Se usan cuando la subida a Storage está desactivada (plan Spark).
 const SITE_IMAGES = [
-    { url: 'assets/images/nutricionista.webp', label: 'Nutricionista en consultorio' },
+    { url: 'assets/images/sobre-mi.webp', label: 'Lisseth (Sobre mí)' },
+    { url: 'assets/images/portada-1.webp', label: 'Lisseth en consultorio' },
+    { url: 'assets/images/portada-2.webp', label: 'Portada 2' },
+    { url: 'assets/images/portada-3.webp', label: 'Portada 3' },
     { url: 'assets/images/blog-alimentacion-equilibrada.webp', label: 'Plato equilibrado' },
     { url: 'assets/images/blog-hipertension.webp', label: 'Pescado con vegetales' },
     { url: 'assets/images/blog-habitos-saludables.webp', label: 'Desayuno saludable' }
