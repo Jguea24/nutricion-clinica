@@ -207,10 +207,40 @@ import { NC } from './firebase-client.js';
 
     /* ---------- Ajustes generales ---------- */
 
+    // Logo personalizado: reemplaza la manzana (SVG) por la imagen guardada en el panel.
+    const LOGO_SLOTS = ['.brand-icon', '.footer-logo', '.preloader-logo', '.about-signature-mark'];
+    const applyLogo = logoUrl => {
+        const url = NC.imageUrl(logoUrl);
+        if (!url) return false;
+        LOGO_SLOTS.forEach(selector => $$(selector).forEach(slot => {
+            let img = $('img.brand-logo-img', slot);
+            if (!img) {
+                img = el('img', 'brand-logo-img');
+                img.setAttribute('alt', ''); // decorativo: el nombre ya está escrito al lado
+                img.setAttribute('decoding', 'async');
+                $$('svg', slot).forEach(svg => { svg.style.display = 'none'; });
+                slot.appendChild(img);
+            }
+            img.setAttribute('src', url);
+            slot.classList.add('has-custom-logo');
+        }));
+        // Ícono de la pestaña del navegador
+        let icon = $('link[rel="icon"]');
+        if (!icon) {
+            icon = el('link');
+            icon.setAttribute('rel', 'icon');
+            document.head.appendChild(icon);
+        }
+        icon.setAttribute('type', url.startsWith('data:') ? url.slice(5, url.indexOf(';')) : 'image/png');
+        icon.setAttribute('href', url);
+        return true;
+    };
+
     const applyBrand = brand => {
         const name = str(brand.name);
         const subtitle = str(brand.subtitle);
-        if (!name && !subtitle) return false;
+        const logo = applyLogo(brand.logoUrl);
+        if (!name && !subtitle) return logo;
 
         if (name) {
             $$('.brand-name').forEach(node => { node.textContent = name; });
@@ -721,6 +751,8 @@ import { NC } from './firebase-client.js';
 
             if (settings.brand) mark('brand', () => applyBrand(settings.brand));
             if (settings.nutritionist) mark('nutritionist', () => applyNutritionist(settings.nutritionist));
+            // La firma de «Sobre mí» se crea en applyNutritionist: se le aplica también el logo.
+            if (settings.brand) applyLogo(settings.brand.logoUrl);
             if (settings.contact) mark('contact', () => applyContact(settings.contact));
             if (settings.contact) mark('location', () => applyLocation(settings.contact));
             if (settings.social) mark('social', () => applySocial(settings.social));

@@ -500,6 +500,8 @@ code {
     font-size: 13px;
 }
 .image-preview-img { width: 100%; height: 100%; object-fit: cover; }
+.image-field-logo .image-preview { aspect-ratio: 1 / 1; max-width: 160px; }
+.image-field-logo .image-preview-img { object-fit: contain; padding: 12px; }
 .image-field-body > .image-preview { width: 100%; min-width: 0; }
 .dropzone {
     display: flex;

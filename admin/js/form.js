@@ -54,7 +54,9 @@ export function buildForm({ fields, values = {}, preserve = false, submitLabel =
                 help: field.help,
                 url: typeof current === 'string' ? current : '',
                 path: getPath(values, field.pathName) || '',
-                alt: getPath(values, field.alt) || '',
+                alt: field.alt ? getPath(values, field.alt) || '' : '',
+                withAlt: Boolean(field.alt),
+                variant: field.variant,
                 onChange: markChange
             });
             images.push({ field, api });
@@ -157,7 +159,7 @@ export function buildForm({ fields, values = {}, preserve = false, submitLabel =
             const v = api.getValue();
             setPath(out, field.name, v.url);
             setPath(out, field.pathName, v.path);
-            setPath(out, field.alt, api.getAlt());
+            if (field.alt) setPath(out, field.alt, api.getAlt());
         });
         return out;
     }

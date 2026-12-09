@@ -6,7 +6,7 @@
 //   seo  → revisa robots.txt, sitemap.xml, los datos para Google (JSON-LD) y que no se
 //          publiquen archivos privados (.env, claves de cuentas de servicio)
 // Carpeta por defecto: la raíz del proyecto. En GitHub Actions se le pasa _site.
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync, appendFileSync } from 'node:fs';
 import { join, relative, dirname, resolve, extname } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -17,8 +17,9 @@ const SKIP = new Set(['node_modules', '.git', '.firebase', '.github', 'firebase'
 
 let errors = 0;
 let checks = 0;
-const ok = (msg) => { checks++; console.log(`  ✔ ${msg}`); };
-const fail = (msg) => { checks++; errors++; console.log(`  ✘ ${msg}`); };
+const results = []; // para la tabla del resumen en GitHub
+const ok = (msg) => { checks++; results.push(['✅', msg]); console.log(`  ✔ ${msg}`); };
+const fail = (msg) => { checks++; errors++; results.push(['❌', msg]); console.log(`  ✘ ${msg}`); };
 const rel = (p) => relative(root, p).replaceAll('\\', '/');
 
 function walk(dir, out = []) {
@@ -134,6 +135,21 @@ if (!run) {
 }
 run();
 console.log(`\n${checks - errors} de ${checks} revisiones correctas.`);
+
+// En GitHub Actions, escribe una tabla en la página "Summary" de la ejecución.
+if (process.env.GITHUB_STEP_SUMMARY) {
+    const titulo = { js: 'JavaScript', html: 'HTML y enlaces', seo: 'SEO y seguridad' }[mode];
+    const celda = (t) => t.replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
+    const md = [
+        `### ${errors ? '❌' : '✅'} ${titulo}: ${checks - errors} de ${checks} revisiones correctas`,
+        '',
+        '| | Revisión |',
+        '|---|---|',
+        ...results.map(([icon, msg]) => `| ${icon} | ${celda(msg)} |`),
+        ''
+    ].join('\n');
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n');
+}
 if (errors) {
     console.log(`${errors} problema(s) encontrado(s).`);
     process.exit(1);

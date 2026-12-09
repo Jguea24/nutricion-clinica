@@ -56,7 +56,7 @@ Se crea a mano en la consola de Firebase. Nadie lo escribe desde el navegador.
 
 ### `settings/{key}` — un documento por bloque
 
-- `brand` → `{ name: "Nutrición Clínica", subtitle: "Lic. en Nutrición" }`
+- `brand` → `{ name: "Lisseth Gutiérrez", subtitle: "Nutricionista · Magíster", logoUrl: "", logoPath: "" }` (`logoUrl` vacío = logo original; si tiene imagen reemplaza la manzana en encabezado, pie, pantalla de carga, firma y favicon; `logoPath` = ruta en Storage, `media/brand/...`)
 - `nutritionist` → `{ name: "", credentials: "" }` (vacío = no se muestra)
 - `contact` → `{ whatsapp: "593981254952", whatsappMessage: "...", email: "", address: "", hours: "", mapsQuery: "Nutricionista Lisseth Gutiérrez, Av. Tsafiqui, Santo Domingo, Ecuador", mapsCoords: "-0.261062,-79.169563" }` (vacíos = no se muestran; `mapsQuery` = nombre en Google Maps o dirección para la sección Ubicación; vacío = sección oculta; ausente = HTML estático; `mapsCoords` = "lat,lng" opcional que centra el mapa)
 - `social` → `{ instagram: "", facebook: "", tiktok: "", youtube: "" }` (URLs https; vacíos = no se muestran)

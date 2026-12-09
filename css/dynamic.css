@@ -136,3 +136,9 @@
     .location-button { transition: none; }
     .location-button:hover { transform: none; }
 }
+
+/* Logo personalizado (subido desde el panel) */
+.has-custom-logo .brand-logo-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.preloader-logo.has-custom-logo .brand-logo-img { width: 64px; height: 64px; }
+.about-signature-mark.has-custom-logo { overflow: hidden; }
+.about-signature-mark.has-custom-logo .brand-logo-img { width: 26px; height: 26px; }

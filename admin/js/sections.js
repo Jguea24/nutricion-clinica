@@ -244,10 +244,11 @@ export const SECTIONS = [
         build: () => [
             createSettingsEditor({
                 key: 'brand', title: 'Marca',
-                defaults: { name: 'Nutrición Clínica', subtitle: 'Lic. en Nutrición' },
+                defaults: { name: 'Lisseth Gutiérrez', subtitle: 'Nutricionista · Magíster', logoUrl: '', logoPath: '' },
                 fields: [
                     { name: 'name', label: 'Nombre', required: true, maxLength: 80 },
-                    { name: 'subtitle', label: 'Subtítulo', maxLength: 80 }
+                    { name: 'subtitle', label: 'Subtítulo', maxLength: 80 },
+                    { name: 'logoUrl', pathName: 'logoPath', type: 'image', variant: 'logo', label: 'Logo', folder: 'brand', help: 'Aparece junto al nombre en el encabezado, en el pie de página, en la pantalla de carga y en la pestaña del navegador. Si lo quitas, vuelve el logo original (la manzana).' }
                 ]
             }),
             createSettingsEditor({

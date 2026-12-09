@@ -16,8 +16,10 @@ const WHATSAPP_MESSAGE = [
 export const seedData = {
     settings: {
         brand: {
-            name: 'Nutrición Clínica',
-            subtitle: 'Lic. en Nutrición'
+            name: 'Lisseth Gutiérrez',
+            subtitle: 'Nutricionista · Magíster',
+            logoUrl: '',
+            logoPath: ''
         },
         nutritionist: {
             name: '',

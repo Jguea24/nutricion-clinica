@@ -57,7 +57,7 @@ const extensionFor = type => ({
 })[type] || 'img';
 
 // Devuelve { blob, ext, type }. Si el navegador no sabe codificar WebP, usa el archivo original.
-async function toWebp(file, maxWidth = MAX_WIDTH, quality = QUALITY) {
+async function toWebp(file, maxWidth = MAX_WIDTH, quality = QUALITY, keepAlpha = false) {
     let source;
     try {
         source = await decode(file);
@@ -77,6 +77,11 @@ async function toWebp(file, maxWidth = MAX_WIDTH, quality = QUALITY) {
     if (typeof source.close === 'function') source.close();
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', quality));
     if (blob && blob.type === 'image/webp') return { blob, ext: 'webp', type: 'image/webp' };
+    if (keepAlpha) {
+        // Logos: JPEG pierde el fondo transparente, así que se usa PNG.
+        const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (png && png.type === 'image/png') return { blob: png, ext: 'png', type: 'image/png' };
+    }
     const jpeg = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
     if (jpeg && jpeg.type === 'image/jpeg' && jpeg.size < file.size) return { blob: jpeg, ext: 'jpg', type: 'image/jpeg' };
     return { blob: file, ext: extensionFor(file.type), type: file.type || 'image/jpeg' };
@@ -87,6 +92,8 @@ async function toWebp(file, maxWidth = MAX_WIDTH, quality = QUALITY) {
 const EMBED_TARGET_BYTES = 260 * 1024;
 const EMBED_MAX_BYTES = 560 * 1024;
 const EMBED_STEPS = [[1280, 0.8], [1280, 0.7], [1024, 0.72], [900, 0.66], [800, 0.6]];
+// Logos: se muestran pequeños (48–94 px), así que basta con 512 px y se conserva la transparencia.
+const LOGO = { target: 80 * 1024, max: 300 * 1024, steps: [[512, 0.9], [384, 0.88], [256, 0.85], [192, 0.8]], uploadWidth: 512 };
 
 const blobToDataUrl = blob => new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -95,14 +102,17 @@ const blobToDataUrl = blob => new Promise((resolve, reject) => {
     reader.readAsDataURL(blob);
 });
 
-async function toEmbeddedDataUrl(file) {
+async function toEmbeddedDataUrl(file, isLogo = false) {
+    const steps = isLogo ? LOGO.steps : EMBED_STEPS;
+    const target = isLogo ? LOGO.target : EMBED_TARGET_BYTES;
+    const max = isLogo ? LOGO.max : EMBED_MAX_BYTES;
     let best = null;
-    for (const [width, quality] of EMBED_STEPS) {
-        const result = await toWebp(file, width, quality);
+    for (const [width, quality] of steps) {
+        const result = await toWebp(file, width, quality, isLogo);
         if (!best || result.blob.size < best.blob.size) best = result;
-        if (result.blob.size <= EMBED_TARGET_BYTES) break;
+        if (result.blob.size <= target) break;
     }
-    if (!best || best.blob.size > EMBED_MAX_BYTES || !/^image\/(webp|jpeg)$/.test(best.type)) {
+    if (!best || best.blob.size > max || !/^image\/(webp|jpeg|png)$/.test(best.type)) {
         throw new Error('No se pudo reducir la imagen lo suficiente. Prueba con otra foto o recórtala antes de subirla.');
     }
     return { dataUrl: await blobToDataUrl(best.blob), size: best.blob.size };
@@ -111,11 +121,15 @@ async function toEmbeddedDataUrl(file) {
 const formatKb = bytes => `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
 /**
- * createImageField({ label, folder, url, path, alt, required, help, onChange })
+ * createImageField({ label, folder, url, path, alt, withAlt, variant, required, help, onChange })
  * El valor es { url, path }: url = imageUrl (descarga o assets/...), path = imagePath en Storage.
+ * variant: 'photo' (por defecto) o 'logo' (pequeño, conserva transparencia, sin «Fotos del sitio»).
+ * withAlt: false oculta el texto alternativo (imágenes decorativas como el logo).
  */
 export function createImageField(options) {
     const { label, folder, required = false, help, onChange = () => {} } = options;
+    const isLogo = options.variant === 'logo';
+    const withAlt = options.withAlt !== false;
     const id = `img-${++counter}`;
     let value = { url: options.url || '', path: options.path || '' };
     let pending = null; // File elegido aún no subido
@@ -138,14 +152,16 @@ export function createImageField(options) {
     const drop = el('div', { class: 'dropzone' },
         el('p', { class: 'dropzone-text', text: 'Arrastra una imagen aquí o' }),
         el('div', { class: 'dropzone-actions' }, pick),
-        el('p', { class: 'field-help', text: NC.storageEnabled ? 'JPG, PNG o WebP hasta 15 MB. Se convierte a WebP (máx. 1600 px de ancho).' : 'JPG, PNG o WebP hasta 15 MB. Se optimiza automáticamente al guardar.' })
+        el('p', { class: 'field-help', text: isLogo
+            ? 'PNG con fondo transparente (recomendado), WebP o JPG. Mejor si es cuadrado. Se optimiza al guardar.'
+            : NC.storageEnabled ? 'JPG, PNG o WebP hasta 15 MB. Se convierte a WebP (máx. 1600 px de ancho).' : 'JPG, PNG o WebP hasta 15 MB. Se optimiza automáticamente al guardar.' })
     );
 
     const altInput = el('input', {
         type: 'text', id: `${id}-alt`, class: 'input', value: options.alt || '',
         maxLength: 300, autocomplete: 'off'
     });
-    const altField = el('div', { class: 'field' },
+    const altField = !withAlt ? null : el('div', { class: 'field' },
         el('label', { htmlFor: `${id}-alt`, class: 'field-label' }, 'Texto alternativo (descripción de la imagen)', el('span', { class: 'req-mark', text: ' *' })),
         altInput,
         el('p', { class: 'field-help', text: 'Obligatorio si hay imagen. Describe lo que se ve, para lectores de pantalla.' })
@@ -153,7 +169,7 @@ export function createImageField(options) {
 
     // Pestañas: Subir desde la PC | Pegar enlace | Fotos del sitio.
     const uploadsEnabled = NC.storageEnabled;
-    const libraryButtons = SITE_IMAGES.map(image => el('button', {
+    const libraryButtons = (isLogo ? [] : SITE_IMAGES).map(image => el('button', {
         type: 'button', class: 'library-item', 'aria-pressed': 'false', title: image.label,
         onclick: () => chooseUrl(image.url, `Foto elegida: ${image.label}. Guarda para confirmar.`)
     }, el('img', { src: previewSrc(image.url), alt: '', loading: 'lazy' }), el('span', { text: image.label })));
@@ -182,7 +198,9 @@ export function createImageField(options) {
     const panels = {
         upload: el('div', { class: 'tab-panel', role: 'tabpanel', id: `${id}-panel-upload`, 'aria-labelledby': `${id}-tab-upload` },
             drop,
-            uploadsEnabled ? null : el('p', { class: 'field-help', text: 'Plan gratis: la foto se comprime (≈ 250 KB) y se guarda junto con el contenido en Firestore.' })
+            uploadsEnabled ? null : el('p', { class: 'field-help', text: isLogo
+                ? 'Plan gratis: el logo se reduce a 512 px y se guarda junto con el contenido en Firestore.'
+                : 'Plan gratis: la foto se comprime (≈ 250 KB) y se guarda junto con el contenido en Firestore.' })
         ),
         link: el('div', { class: 'tab-panel', role: 'tabpanel', id: `${id}-panel-link`, 'aria-labelledby': `${id}-tab-link`, hidden: true },
             el('div', { class: 'field' },
@@ -195,7 +213,8 @@ export function createImageField(options) {
             el('div', { class: 'library-grid' }, ...libraryButtons)
         )
     };
-    const tabDefs = [['upload', 'Subir desde la PC'], ['link', 'Pegar enlace'], ['library', 'Fotos del sitio']];
+    const tabDefs = [['upload', 'Subir desde la PC'], ['link', 'Pegar enlace'], ['library', 'Fotos del sitio']]
+        .filter(([key]) => !(isLogo && key === 'library'));
     const tabs = tabDefs.map(([key, text], index) => el('button', {
         type: 'button', role: 'tab', id: `${id}-tab-${key}`, class: 'tab', text,
         'aria-controls': `${id}-panel-${key}`, 'aria-selected': index === 0 ? 'true' : 'false', tabIndex: index === 0 ? 0 : -1,
@@ -224,7 +243,7 @@ export function createImageField(options) {
         });
     }
 
-    const element = el('fieldset', { class: 'image-field' },
+    const element = el('fieldset', { class: isLogo ? 'image-field image-field-logo' : 'image-field' },
         el('legend', { class: 'field-label' }, label, required ? el('span', { class: 'req-mark', text: ' *' }) : null),
         help ? el('p', { class: 'field-help', text: help }) : null,
         el('div', { class: 'image-field-body' }, previewBox,
@@ -248,7 +267,7 @@ export function createImageField(options) {
             empty.hidden = false;
         }
         removeBtn.disabled = !hasImage();
-        altInput.required = hasImage();
+        altInput.required = withAlt && hasImage();
         libraryButtons.forEach((button, index) => {
             const selected = SITE_IMAGES[index].url === value.url;
             button.classList.toggle('is-selected', selected);
@@ -325,7 +344,7 @@ export function createImageField(options) {
         altInput,
         focus: () => (uploadsEnabled ? pick : (libraryButtons[0] || urlInput)).focus(),
         getValue: () => Object.assign({}, value),
-        getAlt: () => altInput.value.trim(),
+        getAlt: () => (withAlt ? altInput.value.trim() : ''),
         hasPending: () => Boolean(pending),
         hasImage,
         setDisabled(disabled) {
@@ -342,7 +361,7 @@ export function createImageField(options) {
             if (!uploadsEnabled) {
                 setStatus('Optimizando imagen…');
                 try {
-                    const { dataUrl, size } = await toEmbeddedDataUrl(pending);
+                    const { dataUrl, size } = await toEmbeddedDataUrl(pending, isLogo);
                     beforeCommit = value;
                     value = { url: dataUrl, path: '' };
                     setStatus(`Imagen optimizada (${formatKb(size)}).`);
@@ -353,7 +372,7 @@ export function createImageField(options) {
                 }
             }
             setStatus('Optimizando imagen…');
-            const { blob, ext, type } = await toWebp(pending);
+            const { blob, ext, type } = isLogo ? await toWebp(pending, LOGO.uploadWidth, 0.9, true) : await toWebp(pending);
             if (blob.size > MAX_UPLOAD_BYTES) {
                 const error = new Error('La imagen optimizada sigue pesando más de 5 MB. Usa una imagen más pequeña.');
                 setStatus(error.message, true);
